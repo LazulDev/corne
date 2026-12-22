@@ -14,7 +14,7 @@ The OLED is read upright, as 32x128. It shows, from top to bottom:
 
 - **Output icon**: USB or Bluetooth. A small x next to the Bluetooth icon means the paired device is not connected, waves around it mean that the profile has nothing paired yet, and a lone x means there is no output.
 - **Battery** of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected. The bolt appears while the left half has USB power.
-- **Moon and stars**: just a decoration.
+- **Pet**: a mochi that reacts to the keyboard. It moves its arms while you type and dances if you keep going, takes out a calculator on the numbers layer (the number is made up, it never shows what you type), falls asleep after 30 seconds without keys or trackpad, and looks tired when either half has 20% battery or less. The times and limits are the `PET_*` values in `status_screen.c`.
 - **Dots**: the five Bluetooth profiles. The ring is the active one.
 - **Layer**: name of the active layer. Only the first 5 letters fit.
 
