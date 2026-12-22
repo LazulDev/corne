@@ -286,11 +286,9 @@ parse_config:
     DOT:
       tap: "."
       shifted: ":"
-      hold: "…"
     COMMA:
       tap: ","
       shifted: ";"
-      hold: "„"
     GREATER_THAN: ">"
     GT: ">"
     LEFT_BRACKET:
