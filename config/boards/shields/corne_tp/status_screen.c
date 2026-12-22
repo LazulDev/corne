@@ -4,7 +4,7 @@
  * OLED status screen for the left half, drawn with the thin 5x7 letters of the Sofle. The panel is
  * 128x32 and it is mounted on its side, so everything is laid out as 32x128:
  *
- *   [output]     USB or Bluetooth, in negative
+ *   [output]     USB or Bluetooth
  *   <    87%     battery of the left half
  *   [bolt] ---   USB power, and a bar with the same level
  *   >    92%     battery of the right half, which does not report whether it is charging
@@ -60,10 +60,6 @@
 #define LAYER_Y 122
 /* From a battery percentage to its bar. */
 #define BAR_OFFSET 9
-
-/* White block behind the output icon, at the top left corner. */
-#define OUTPUT_W 25
-#define OUTPUT_H 15
 
 #define DOT_SIZE 5
 #define DOT_STEP 6
@@ -171,18 +167,20 @@ struct icon {
     static const char *const name##_rows[] = {__VA_ARGS__};                                        \
     static const struct icon name = {ARRAY_SIZE(name##_rows), name##_rows}
 
-ICON(icon_usb,         //
-     ".......##.....", //
-     ".....####.....", //
-     "....#..##.....", //
-     ".#.#.......#..", //
-     "###........##.", //
-     "##############", //
-     "###..#.....##.", //
-     ".#....#....#..", //
-     ".......####...", //
-     ".........##...", //
-     ".........##...");
+ICON(icon_usb,  //
+     "...#...", //
+     "..###..", //
+     "...#...", //
+     "...#.##", //
+     "##.#.##", //
+     "##.#.#.", //
+     ".#.##..", //
+     ".#.#...", //
+     "..##...", //
+     "...#...", //
+     "...#...", //
+     "..###..", //
+     "..###..");
 
 ICON(icon_bt,   //
      "...#...", //
@@ -199,37 +197,37 @@ ICON(icon_bt,   //
      "...##..", //
      "...#...");
 
-/* Bonded, but the device is not connected. Padded to keep the symbol in the center. */
-ICON(icon_bt_offline,       //
-     ".........#.........", //
-     ".........##........", //
-     ".........#.#.......", //
-     "......#..#..#......", //
-     ".......#.#.#.......", //
-     "........###....#.#.", //
-     ".........#......#..", //
-     "........###....#.#.", //
-     ".......#.#.#.......", //
-     "......#..#..#......", //
-     ".........#.#.......", //
-     ".........##........", //
-     ".........#.........");
+/* Bonded, but the device is not connected. */
+ICON(icon_bt_offline, //
+     "...#.........", //
+     "...##........", //
+     "...#.#.......", //
+     "#..#..#......", //
+     ".#.#.#.......", //
+     "..###.....#.#", //
+     "...#.......#.", //
+     "..###.....#.#", //
+     ".#.#.#.......", //
+     "#..#..#......", //
+     "...#.#.......", //
+     "...##........", //
+     "...#.........");
 
 /* Nothing paired in this profile yet: waves, it can be found. */
 ICON(icon_bt_open,    //
-     "......#......", //
-     "......##.....", //
-     ".#....#.#..#.", //
-     "#..#..#..#..#", //
-     "#...#.#.#...#", //
-     "#....###....#", //
-     "#.....#.....#", //
-     "#....###....#", //
-     "#...#.#.#...#", //
-     "#..#..#..#..#", //
-     ".#....#.#..#.", //
-     "......##.....", //
-     "......#......");
+     "...#.........", //
+     "...##........", //
+     "...#.#.....#.", //
+     "#..#..#.....#", //
+     ".#.#.#...#..#", //
+     "..###.....#.#", //
+     "...#......#.#", //
+     "..###.....#.#", //
+     ".#.#.#...#..#", //
+     "#..#..#.....#", //
+     "...#.#.....#.", //
+     "...##........", //
+     "...#.........");
 
 ICON(icon_none, //
      "#.....#", //
@@ -441,13 +439,13 @@ ICON(icon_mouth_grin, //
      "#....#",        //
      ".####.");
 
-static void draw_icon(const struct icon *icon, int x, int center_y, bool on) {
+static void draw_icon(const struct icon *icon, int x, int center_y) {
     int top = center_y - icon->height / 2;
 
     for (int j = 0; j < icon->height; j++) {
         for (int i = 0; icon->rows[j][i]; i++) {
             if (icon->rows[j][i] == '#') {
-                set_pixel(x + i, top + j, on);
+                pixel(x + i, top + j);
             }
         }
     }
@@ -496,10 +494,8 @@ static void draw_output(const struct status_state *state) {
         [OUTPUT_BT_OPEN] = &icon_bt_open,
     };
 
-    const struct icon *icon = icons[state->output];
-
-    fill(0, 0, OUTPUT_W, OUTPUT_H);
-    draw_icon(icon, (OUTPUT_W - (int)strlen(icon->rows[0])) / 2, OUTPUT_Y, false);
+    // At the left edge, so that the Bluetooth symbol stays put in all its variants.
+    draw_icon(icons[state->output], 0, OUTPUT_Y);
 }
 
 static void draw_profiles(const struct status_state *state) {
@@ -538,9 +534,9 @@ static void draw_battery(const struct icon *side, int center_y, uint8_t level, b
     int bar_y = center_y + BAR_OFFSET;
     char text[5];
 
-    draw_icon(side, 0, center_y, true);
+    draw_icon(side, 0, center_y);
     if (charging) {
-        draw_icon(&icon_bolt, 0, bar_y, true);
+        draw_icon(&icon_bolt, 0, bar_y);
     }
 
     // A thin line for the whole charge, thicker up to the current level.
@@ -559,7 +555,7 @@ static void draw_battery(const struct icon *side, int center_y, uint8_t level, b
 }
 
 static void draw_centered(const struct icon *icon, int center_x, int center_y) {
-    draw_icon(icon, center_x - (int)strlen(icon->rows[0]) / 2, center_y, true);
+    draw_icon(icon, center_x - (int)strlen(icon->rows[0]) / 2, center_y);
 }
 
 static void draw_mirrored(const struct icon *icon, int center_x, int center_y) {
@@ -585,7 +581,7 @@ static void draw_calculator(int center_x, int top, uint32_t sum) {
     int left = center_x - width / 2;
 
     clear(left, top, width, icon_calculator.height);
-    draw_icon(&icon_calculator, left, top + icon_calculator.height / 2, true);
+    draw_icon(&icon_calculator, left, top + icon_calculator.height / 2);
 
     // A made-up number that changes with every key. The real ones could be a PIN.
     uint32_t number = (sum * 377 + 128) % 1000;
@@ -632,16 +628,16 @@ static void draw_pet(void) {
         body = frame >= 2 ? &icon_mochi_flat : &icon_mochi;
         eyes = &icon_eye_closed;
         mouth = &icon_mouth_breath;
-        draw_icon(&icon_moon, 2, 63, true);
-        draw_icon(&icon_star, 11, 70, true);
+        draw_icon(&icon_moon, 2, 63);
+        draw_icon(&icon_star, 11, 70);
         if (frame >= 1) {
-            draw_icon(&icon_z_small, 24, 79, true);
+            draw_icon(&icon_z_small, 24, 79);
         }
         if (frame >= 2) {
-            draw_icon(&icon_z_medium, 21, 71, true);
+            draw_icon(&icon_z_medium, 21, 71);
         }
         if (frame >= 3) {
-            draw_icon(&icon_z_large, 26, 62, true);
+            draw_icon(&icon_z_large, 26, 62);
         }
         break;
     case PET_TYPING:
@@ -658,8 +654,8 @@ static void draw_pet(void) {
         } else {
             body = &icon_mochi_flat;
         }
-        draw_icon(&icon_note, frame < 2 ? 2 : 25, 64, true);
-        draw_icon(&icon_star, frame < 2 ? 26 : 3, 66, true);
+        draw_icon(&icon_note, frame < 2 ? 2 : 25, 64);
+        draw_icon(&icon_star, frame < 2 ? 26 : 3, 66);
         break;
     case PET_CALCULATING:
         mouth = &icon_mouth_small;
@@ -684,21 +680,21 @@ static void draw_pet(void) {
         if (frame % 2 == 0) {
             draw_centered(&icon_battery_empty, VIEW_W / 2 - 1, 63);
         }
-        draw_icon(&icon_drop, 29, top - 4 + frame % 4, true);
+        draw_icon(&icon_drop, 29, top - 4 + frame % 4);
     }
 
     draw_centered(body, x, top + body->height / 2);
     if (pet.mood == PET_ASLEEP) {
         // The nightcap covers the top of the head, with the pompom hanging at the left.
         clear(x - 5, top, 11, 1);
-        draw_icon(&icon_nightcap, x - 12, top - 3, true);
+        draw_icon(&icon_nightcap, x - 12, top - 3);
     }
     draw_centered(eyes, x - 6 + look, top + 6);
     draw_mirrored(eyes, x + 5 + look, top + 6);
     draw_centered(mouth, x + look, top + 9);
     if (!pet.tired) {
-        draw_icon(&icon_cheek, x - 11, top + body->height / 2 + 2, true);
-        draw_icon(&icon_cheek, x + 8, top + body->height / 2 + 2, true);
+        draw_icon(&icon_cheek, x - 11, top + body->height / 2 + 2);
+        draw_icon(&icon_cheek, x + 8, top + body->height / 2 + 2);
     }
 
     if (pet.mood == PET_CALCULATING) {
