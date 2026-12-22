@@ -4,7 +4,7 @@
  * OLED status screen for the left half, drawn with the thin 5x7 letters of the Sofle. The panel is
  * 128x32 and it is mounted on its side, so everything is laid out as 32x128:
  *
- *   [output]     USB or Bluetooth, in negative
+ *   [output]     USB or Bluetooth
  *   <    87%     battery of the left half
  *   [bolt] ---   USB power, and a bar with the same level
  *   >    92%     battery of the right half, which does not report whether it is charging
@@ -59,10 +59,6 @@
 /* From a battery percentage to its bar. */
 #define BAR_OFFSET 9
 
-/* White block behind the output icon, at the top left corner. */
-#define OUTPUT_W 25
-#define OUTPUT_H 15
-
 #define DOT_SIZE 5
 #define DOT_STEP 6
 
@@ -88,19 +84,16 @@ static uint8_t __aligned(4) canvas[PALETTE_BYTES + ROW_BYTES * PANEL_H];
 static lv_image_dsc_t canvas_dsc;
 static lv_obj_t *canvas_image;
 
-static void set_pixel(int x, int y, bool on) {
+static void pixel(int x, int y) {
     if (x < 0 || x >= VIEW_W || y < 0 || y >= VIEW_H) {
         return;
     }
 
     // The start of the panel is at the bottom of the view, and its first row at the left.
     int column = PANEL_W - 1 - y;
-    uint8_t *byte = &canvas[PALETTE_BYTES + x * ROW_BYTES + column / 8];
 
-    WRITE_BIT(*byte, 7 - column % 8, on);
+    canvas[PALETTE_BYTES + x * ROW_BYTES + column / 8] |= 0x80 >> (column % 8);
 }
-
-static void pixel(int x, int y) { set_pixel(x, y, true); }
 
 static void fill(int x, int y, int width, int height) {
     for (int j = 0; j < height; j++) {
@@ -119,18 +112,20 @@ struct icon {
     static const char *const name##_rows[] = {__VA_ARGS__};                                        \
     static const struct icon name = {ARRAY_SIZE(name##_rows), name##_rows}
 
-ICON(icon_usb,         //
-     ".......##.....", //
-     ".....####.....", //
-     "....#..##.....", //
-     ".#.#.......#..", //
-     "###........##.", //
-     "##############", //
-     "###..#.....##.", //
-     ".#....#....#..", //
-     ".......####...", //
-     ".........##...", //
-     ".........##...");
+ICON(icon_usb,  //
+     "...#...", //
+     "..###..", //
+     "...#...", //
+     "...#.##", //
+     "##.#.##", //
+     "##.#.#.", //
+     ".#.##..", //
+     ".#.#...", //
+     "..##...", //
+     "...#...", //
+     "...#...", //
+     "..###..", //
+     "..###..");
 
 ICON(icon_bt,   //
      "...#...", //
@@ -147,37 +142,37 @@ ICON(icon_bt,   //
      "...##..", //
      "...#...");
 
-/* Bonded, but the device is not connected. Padded to keep the symbol in the center. */
-ICON(icon_bt_offline,       //
-     ".........#.........", //
-     ".........##........", //
-     ".........#.#.......", //
-     "......#..#..#......", //
-     ".......#.#.#.......", //
-     "........###....#.#.", //
-     ".........#......#..", //
-     "........###....#.#.", //
-     ".......#.#.#.......", //
-     "......#..#..#......", //
-     ".........#.#.......", //
-     ".........##........", //
-     ".........#.........");
+/* Bonded, but the device is not connected. */
+ICON(icon_bt_offline, //
+     "...#.........", //
+     "...##........", //
+     "...#.#.......", //
+     "#..#..#......", //
+     ".#.#.#.......", //
+     "..###.....#.#", //
+     "...#.......#.", //
+     "..###.....#.#", //
+     ".#.#.#.......", //
+     "#..#..#......", //
+     "...#.#.......", //
+     "...##........", //
+     "...#.........");
 
 /* Nothing paired in this profile yet: waves, it can be found. */
 ICON(icon_bt_open,    //
-     "......#......", //
-     "......##.....", //
-     ".#....#.#..#.", //
-     "#..#..#..#..#", //
-     "#...#.#.#...#", //
-     "#....###....#", //
-     "#.....#.....#", //
-     "#....###....#", //
-     "#...#.#.#...#", //
-     "#..#..#..#..#", //
-     ".#....#.#..#.", //
-     "......##.....", //
-     "......#......");
+     "...#.........", //
+     "...##........", //
+     "...#.#.....#.", //
+     "#..#..#.....#", //
+     ".#.#.#...#..#", //
+     "..###.....#.#", //
+     "...#......#.#", //
+     "..###.....#.#", //
+     ".#.#.#...#..#", //
+     "#..#..#.....#", //
+     "...#.#.....#.", //
+     "...##........", //
+     "...#.........");
 
 ICON(icon_none, //
      "#.....#", //
@@ -243,13 +238,13 @@ ICON(icon_moon,                          //
      "................................", //
      ".................#..............");
 
-static void draw_icon(const struct icon *icon, int x, int center_y, bool on) {
+static void draw_icon(const struct icon *icon, int x, int center_y) {
     int top = center_y - icon->height / 2;
 
     for (int j = 0; j < icon->height; j++) {
         for (int i = 0; icon->rows[j][i]; i++) {
             if (icon->rows[j][i] == '#') {
-                set_pixel(x + i, top + j, on);
+                pixel(x + i, top + j);
             }
         }
     }
@@ -298,10 +293,8 @@ static void draw_output(const struct status_state *state) {
         [OUTPUT_BT_OPEN] = &icon_bt_open,
     };
 
-    const struct icon *icon = icons[state->output];
-
-    fill(0, 0, OUTPUT_W, OUTPUT_H);
-    draw_icon(icon, (OUTPUT_W - (int)strlen(icon->rows[0])) / 2, OUTPUT_Y, false);
+    // At the left edge, so that the Bluetooth symbol stays put in all its variants.
+    draw_icon(icons[state->output], 0, OUTPUT_Y);
 }
 
 static void draw_profiles(const struct status_state *state) {
@@ -340,9 +333,9 @@ static void draw_battery(const struct icon *side, int center_y, uint8_t level, b
     int bar_y = center_y + BAR_OFFSET;
     char text[5];
 
-    draw_icon(side, 0, center_y, true);
+    draw_icon(side, 0, center_y);
     if (charging) {
-        draw_icon(&icon_bolt, 0, bar_y, true);
+        draw_icon(&icon_bolt, 0, bar_y);
     }
 
     // A thin line for the whole charge, thicker up to the current level.
@@ -366,7 +359,7 @@ static void status_update_cb(struct status_state state) {
     draw_output(&state);
     draw_battery(&icon_left, LEFT_Y, state.left, state.usb_powered);
     draw_battery(&icon_right, RIGHT_Y, state.right, false);
-    draw_icon(&icon_moon, 0, MOON_Y, true);
+    draw_icon(&icon_moon, 0, MOON_Y);
     draw_profiles(&state);
     draw_layer(&state);
 
