@@ -14,7 +14,7 @@ The OLED is read upright, as 32x128. It shows, from top to bottom:
 
 - **Output icon**: USB or Bluetooth. A small x next to the Bluetooth icon means the paired device is not connected, waves around it mean that the profile has nothing paired yet, and a lone x means there is no output.
 - **Battery** of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected. The bolt appears while the left half has USB power.
-- **Dots**: the five Bluetooth profiles. The big dot is the active one.
+- **Dots**: the five Bluetooth profiles. The ring is the active one.
 - **Layer**: name of the active layer. Only the first 5 letters fit.
 
 ## Keymap Layout

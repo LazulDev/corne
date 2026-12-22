@@ -268,8 +268,11 @@ static void draw_profiles(const struct status_state *state) {
         int y = DOTS_Y - DOT_SIZE / 2;
 
         if (i == state->profile) {
-            fill(x + 1, y, DOT_SIZE - 2, DOT_SIZE);
-            fill(x, y + 1, DOT_SIZE, DOT_SIZE - 2);
+            // A ring, lighter than a solid dot.
+            fill(x + 1, y, DOT_SIZE - 2, 1);
+            fill(x + 1, y + DOT_SIZE - 1, DOT_SIZE - 2, 1);
+            fill(x, y + 1, 1, DOT_SIZE - 2);
+            fill(x + DOT_SIZE - 1, y + 1, 1, DOT_SIZE - 2);
         } else {
             fill(x + 2, DOTS_Y, 1, 1);
         }
