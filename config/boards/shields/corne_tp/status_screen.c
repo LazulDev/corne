@@ -290,6 +290,32 @@ ICON(icon_mochi_flat,              //
      "..##....##########....##..", //
      "....####..........####....");
 
+ICON(icon_mochi_tall,            //
+     "........########........", //
+     ".....###........###.....", //
+     "...##..............##...", //
+     "..#..................#..", //
+     ".#....................#.", //
+     ".#....................#.", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     ".#....................#.", //
+     ".#....................#.", //
+     "..##....########....##..", //
+     "....####........####....");
+
 ICON(icon_eye_open, //
      "##",          //
      "##",          //
@@ -298,14 +324,13 @@ ICON(icon_eye_open, //
 ICON(icon_eye_blink, //
      "####");
 
-ICON(icon_glasses,             //
-     "...####........####...", //
-     "..#....#......#....#..", //
-     "..#....#......#....#..", //
-     "###....########....###", //
-     "..#....#......#....#..", //
-     "..#....#......#....#..", //
-     "...####........####...");
+ICON(icon_glasses,           //
+     "#..................#", //
+     ".#................#.", //
+     "..######....######..", //
+     "..#....######....#..", //
+     "..#....#....#....#..", //
+     "...####......####...");
 
 ICON(icon_eye_happy, //
      "..#..",        //
@@ -341,8 +366,19 @@ ICON(icon_mouth_open, //
      "#..#",          //
      ".##.");
 
-ICON(icon_mouth_small, //
-     "##");
+ICON(icon_mouth_tongue, //
+     "#######",         //
+     "..#..#.",         //
+     "..#..#.",         //
+     "...##..");
+
+ICON(icon_question, //
+     ".##.",        //
+     "#..#",        //
+     "..#.",        //
+     ".#..",        //
+     "....",        //
+     ".#..");
 
 ICON(icon_mouth_breath, //
      "##",              //
@@ -441,9 +477,12 @@ ICON(icon_nightcap,        //
      ".###...#.........#", //
      ".......###########");
 
-ICON(icon_eye_sleepy, //
-     "####",          //
-     ".##.",          //
+ICON(icon_eye_down, //
+     "##",          //
+     "##");
+
+ICON(icon_eye_down_tired, //
+     "####",              //
      ".##.");
 
 static void draw_icon(const struct icon *icon, int x, int center_y) {
@@ -604,6 +643,28 @@ static void draw_calculator(int center_x, int top, uint32_t sum) {
     }
 }
 
+/* The sums don't add up: it looks at the calculator over its glasses, with the tongue out. */
+static void draw_sums(int x, int top) {
+    const struct icon *eyes = pet.tired ? &icon_eye_down_tired : &icon_eye_down;
+    bool puzzled = pet.frame % 2;
+
+    // One eyebrow goes up with the question mark.
+    fill(x - 7, top + 4, 3, 1);
+    fill(x + 4, top + (puzzled ? 3 : 4), 3, 1);
+    draw_centered(eyes, x - 5, top + 7);
+    draw_mirrored(eyes, x + 4, top + 7);
+    draw_icon(&icon_glasses, x - 10, top + 10);
+    draw_centered(&icon_mouth_tongue, x + (puzzled ? 1 : 0), top + 16);
+    if (puzzled && !pet.tired) {
+        draw_icon(&icon_question, 27, top - 4);
+    }
+
+    draw_calculator(x, 92, pet.sum);
+    // Its hands, holding it.
+    fill(x - 10, 93, 3, 2);
+    fill(x + 7, 93, 3, 2);
+}
+
 static void draw_pet(void) {
     static const int8_t sway[] = {-2, 0, 2, 0};
     const struct icon *body = &icon_mochi;
@@ -668,16 +729,17 @@ static void draw_pet(void) {
         draw_icon(&icon_star, frame < 2 ? 26 : 3, 66);
         break;
     case PET_CALCULATING:
-        mouth = &icon_mouth_small;
+        // It stretches to look over the calculator.
+        body = &icon_mochi_tall;
+        bottom = 96;
         break;
     }
 
-    if (pet.tired && pet.mood != PET_ASLEEP) {
+    if (pet.tired && pet.mood != PET_ASLEEP && pet.mood != PET_CALCULATING) {
         body = &icon_mochi_flat;
     }
 
-    // Behind the calculator, the face has to stay above it.
-    int top = pet.mood == PET_CALCULATING ? 79 : bottom - body->height + 1;
+    int top = bottom - body->height + 1;
 
     if (pet.tired && pet.mood != PET_ASLEEP) {
         bool closed = eyes == &icon_eye_blink || eyes == &icon_eye_closed;
@@ -685,10 +747,6 @@ static void draw_pet(void) {
         eyes = closed ? &icon_eye_tired_closed : &icon_eye_tired;
         if (pet.mood != PET_YAWNING) {
             mouth = &icon_mouth_tired;
-        }
-        if (pet.mood == PET_CALCULATING) {
-            // The bags don't fit in the glasses.
-            eyes = &icon_eye_sleepy;
         }
         // The battery blinks and the sweat runs down.
         if (frame % 2 == 0) {
@@ -703,20 +761,17 @@ static void draw_pet(void) {
         clear(x - 5, top, 11, 1);
         draw_icon(&icon_nightcap, x - 12, top - 3);
     }
-    draw_centered(eyes, x - 6 + look, top + 7);
-    draw_mirrored(eyes, x + 5 + look, top + 7);
-    draw_centered(mouth, x + look, top + (pet.mood == PET_CALCULATING ? 11 : 10));
-    if (!pet.tired && pet.mood != PET_CALCULATING) {
-        draw_icon(&icon_cheek, x - 10, top + 11);
-        draw_icon(&icon_cheek, x + 7, top + 11);
+    if (pet.mood == PET_CALCULATING) {
+        draw_sums(x, top);
+        return;
     }
 
-    if (pet.mood == PET_CALCULATING) {
-        draw_icon(&icon_glasses, x - 11, top + 7);
-        draw_calculator(x, 92, pet.sum);
-        // Its hands, holding it.
-        fill(x - 10, 93, 3, 2);
-        fill(x + 7, 93, 3, 2);
+    draw_centered(eyes, x - 6 + look, top + 7);
+    draw_mirrored(eyes, x + 5 + look, top + 7);
+    draw_centered(mouth, x + look, top + 10);
+    if (!pet.tired) {
+        draw_icon(&icon_cheek, x - 10, top + 11);
+        draw_icon(&icon_cheek, x + 7, top + 11);
     }
 }
 
@@ -738,7 +793,6 @@ static uint8_t pet_still_frame(enum pet_mood mood, uint8_t frame) {
     case PET_TYPING:
         return frame == 2 || frame == 3 ? 2 : 0;
     case PET_YAWNING:
-    case PET_CALCULATING:
         return 0;
     default:
         return frame;
@@ -752,7 +806,7 @@ static void pet_timer_cb(lv_timer_t *timer) {
         uint8_t frames;
     } timing[] = {
         [PET_AWAKE] = {5, 16},  [PET_YAWNING] = {5, 4}, [PET_ASLEEP] = {8, 4},
-        [PET_TYPING] = {5, 10}, [PET_DANCING] = {2, 4}, [PET_CALCULATING] = {5, 4},
+        [PET_TYPING] = {5, 10}, [PET_DANCING] = {2, 4}, [PET_CALCULATING] = {10, 4},
     };
     static uint32_t step;
     static uint32_t seen_keys;
