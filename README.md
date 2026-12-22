@@ -10,7 +10,7 @@ Custom ZMK firmware for a Corne 42-key split keyboard with trackpad.
 - **Left half**: OLED display (SSD1306, 128x32, I2C)
 - **Right half**: Trackpad Azoteq ProxSense TPS43 (IQS5xx, I2C)
 
-The OLED shows the active output, the layer and the battery percentage of both halves (`I` left, `D` right). `--` means there is no reading, for example when the right half is disconnected.
+The OLED shows the active output, the layer and the battery percentage of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected.
 
 ## Keymap Layout
 

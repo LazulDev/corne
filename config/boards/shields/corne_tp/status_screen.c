@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  *
  * OLED status screen for the left half: output, active layer and the battery percentage of both
- * halves ("I" is the left one, "D" is the right one).
+ * halves ("<" is the left one, ">" is the right one).
  */
 
 #include <stdio.h>
@@ -46,8 +46,11 @@ static void set_battery_text(lv_obj_t *label, const char *prefix, uint8_t level)
 }
 
 static void batteries_update_cb(struct batteries_state state) {
-    set_battery_text(left_label, state.usb_powered ? LV_SYMBOL_CHARGE " I" : "I", state.left);
-    set_battery_text(right_label, "D", state.right);
+    const char *left_prefix =
+        state.usb_powered ? LV_SYMBOL_CHARGE " " LV_SYMBOL_LEFT : LV_SYMBOL_LEFT;
+
+    set_battery_text(left_label, left_prefix, state.left);
+    set_battery_text(right_label, LV_SYMBOL_RIGHT, state.right);
 }
 
 static struct batteries_state batteries_get_state(const zmk_event_t *eh) {
@@ -70,7 +73,7 @@ ZMK_SUBSCRIPTION(corne_tp_batteries, zmk_usb_conn_state_changed);
 static lv_obj_t *create_battery_label(lv_obj_t *screen, lv_align_t align) {
     lv_obj_t *label = lv_label_create(screen);
 
-    lv_obj_set_style_text_font(label, lv_theme_get_font_small(screen), LV_PART_MAIN);
+    lv_obj_set_style_text_font(label, &lv_font_montserrat_14, LV_PART_MAIN);
     lv_obj_align(label, align, 0, 0);
 
     return label;
