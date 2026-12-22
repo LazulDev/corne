@@ -17,9 +17,9 @@ Configura la fuente de entrada como **Español ISO**, igual que en el Sofle. Con
 | Capa | Cómo se abre | Contenido |
 | --- | --- | --- |
 | **WRITE** | Siempre activa | QWERTY español |
-| **Symbols** | Pulgar izquierdo interior | Símbolos y flechas |
-| **Numbers** | Pulgar derecho interior | Esc, números, Suprimir y F1 a F12 |
-| **Config** | Los dos pulgares interiores a la vez | Bluetooth, volumen, multimedia, brillo, RESET y BOOT |
+| **SYM** | Pulgar izquierdo interior | Símbolos y flechas |
+| **NUM** | Pulgar derecho interior | Esc, números, Suprimir y F1 a F12 |
+| **CONF** | Los dos pulgares interiores a la vez | Bluetooth, volumen, multimedia, brillo, RESET y BOOT |
 
 ## Pulgares
 
@@ -27,8 +27,8 @@ Configura la fuente de entrada como **Español ISO**, igual que en el Sofle. Con
 | --- | --- | --- |
 | Izquierdo exterior | Control | Control |
 | Izquierdo central | Cmd | Cmd |
-| Izquierdo interior | — | Symbols |
-| Derecho interior | — | Numbers |
+| Izquierdo interior | — | SYM |
+| Derecho interior | — | NUM |
 | Derecho central | Espacio | — |
 | Derecho exterior | Enter | Opción |
 
@@ -36,17 +36,17 @@ Configura la fuente de entrada como **Español ISO**, igual que en el Sofle. Con
 
 | Función | Sofle | Corne |
 | --- | --- | --- |
-| Números y Esc | Fila superior | Numbers, en la fila superior y en las mismas columnas |
+| Números y Esc | Fila superior | NUM, en la fila superior y en las mismas columnas |
 | Borrar | Encima de `'` | En el sitio de `'` |
-| `'` y `?` | Junto a la P | La misma posición, dentro de Symbols |
-| `@` y `#` | Opción + 2 y Opción + 3 | Symbols + N y Symbols + M |
-| F1 a F12 | Symbols, fila de números | Numbers, fila central |
+| `'` y `?` | Junto a la P | La misma posición, dentro de SYM |
+| `@` y `#` | Opción + 2 y Opción + 3 | SYM + N y SYM + M |
+| F1 a F12 | SYM, fila de números | NUM, fila central |
 | Enter | Pulgar exterior | Pulgar derecho exterior, al pulsar |
 | Control | Pulgar exterior izquierdo | Pulgar izquierdo exterior, en el sitio del Espacio izquierdo |
 | Espacio | Un pulgar en cada mitad | Solo el pulgar derecho central |
 | Opción | Un pulgar en cada mitad | Pulgar derecho exterior, al mantener |
-| Suprimir | Pulgar exterior derecho | Numbers + Borrar |
-| Volumen | Rueda | Config + Y, U e I |
-| Config | Pulgar derecho interior | Los dos pulgares interiores |
+| Suprimir | Pulgar exterior derecho | NUM + Borrar |
+| Volumen | Rueda | CONF + Y, U e I |
+| CONF | Pulgar derecho interior | Los dos pulgares interiores |
 
-Los símbolos de Shift + número, como `!`, `"`, `$`, `%`, `&`, `/`, `(`, `)` y `=`, se escriben con Numbers + Shift + número.
+Los símbolos de Shift + número, como `!`, `"`, `$`, `%`, `&`, `/`, `(`, `)` y `=`, se escriben con NUM + Shift + número.

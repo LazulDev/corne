@@ -79,7 +79,7 @@
         };
 
         symbols_layer {
-            display-name = "Symbols";
+            display-name = "SYM";
             bindings = <
 // ╭───────┬────────────┬─────────────────────┬────────────┬──────────────┬─────────────────────────╮   ╭───────────┬────────────┬─────────┬──────────┬──────┬────────────────────────╮
     &none   &kp ES_LPAR  &kp ES_RPAR           &kp ES_LBKT  &kp ES_RBKT    &kp ES_STAR                 &none       &none        &kp UP    &none      &none  &spanish_question_quote
@@ -91,7 +91,7 @@
         };
 
         numbers_layer {
-            display-name = "Numbers";
+            display-name = "NUM";
             bindings = <
 // ╭────────┬───────┬───────┬───────┬───────┬───────────╮   ╭───────┬───────┬───────┬────────┬────────┬────────╮
     &kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5        &kp N6  &kp N7  &kp N8  &kp N9   &kp N0   &kp DEL
@@ -103,7 +103,7 @@
         };
 
         config_layer {
-            display-name = "Config";
+            display-name = "CONF";
             bindings = <
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬───────────────┬─────────────╮   ╭───────────┬─────────────┬─────────────┬───────────┬──────┬────────────╮
     &out OUT_TOG  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4    &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &none       &none  &soft_off
