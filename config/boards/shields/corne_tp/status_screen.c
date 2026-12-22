@@ -252,39 +252,43 @@ ICON(icon_bolt, //
      "#....");
 
 /* The pet, a mochi, in pieces. */
-ICON(icon_mochi,                     //
-     ".........##########.........", //
-     "......###..........###......", //
-     "....##................##....", //
-     "...#....................#...", //
-     "..#......................#..", //
-     ".#........................#.", //
-     "#..........................#", //
-     "#..........................#", //
-     "#..........................#", //
-     "#..........................#", //
-     ".#........................#.", //
-     ".#........................#.", //
-     "..#......................#..", //
-     "...##..................##...", //
-     ".....####..........####.....", //
-     ".........##########.........");
+ICON(icon_mochi,                 //
+     "........########........", //
+     ".....###........###.....", //
+     "...##..............##...", //
+     "..#..................#..", //
+     ".#....................#.", //
+     ".#....................#.", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     "#......................#", //
+     ".#....................#.", //
+     ".#....................#.", //
+     "..##....########....##..", //
+     "....####........####....");
 
-ICON(icon_mochi_flat,                  //
-     "..........##########..........", //
-     "......####..........####......", //
-     "....##..................##....", //
-     "..##......................##..", //
-     ".#..........................#.", //
-     "#............................#", //
-     "#............................#", //
-     "#............................#", //
-     "#............................#", //
-     ".#..........................#.", //
-     "..#........................#..", //
-     "...##....................##...", //
-     ".....#####..........#####.....", //
-     "..........##########..........");
+ICON(icon_mochi_flat,              //
+     "........##########........", //
+     ".....###..........###.....", //
+     "...##................##...", //
+     "..#....................#..", //
+     ".#......................#.", //
+     "#........................#", //
+     "#........................#", //
+     "#........................#", //
+     "#........................#", //
+     "#........................#", //
+     "#........................#", //
+     "#........................#", //
+     "#........................#", //
+     ".#......................#.", //
+     "..##....##########....##..", //
+     "....####..........####....");
 
 ICON(icon_eye_open, //
      "##",          //
@@ -294,12 +298,14 @@ ICON(icon_eye_open, //
 ICON(icon_eye_blink, //
      "####");
 
-ICON(icon_eye_bright, //
-     ".##.",          //
-     "#.##",          //
-     "####",          //
-     "####",          //
-     ".##.");
+ICON(icon_glasses,             //
+     "...####........####...", //
+     "..#....#......#....#..", //
+     "..#....#......#....#..", //
+     "###....########....###", //
+     "..#....#......#....#..", //
+     "..#....#......#....#..", //
+     "...####........####...");
 
 ICON(icon_eye_happy, //
      "..#..",        //
@@ -435,9 +441,10 @@ ICON(icon_nightcap,        //
      ".###...#.........#", //
      ".......###########");
 
-ICON(icon_mouth_grin, //
-     "#....#",        //
-     ".####.");
+ICON(icon_eye_sleepy, //
+     "####",          //
+     ".##.",          //
+     ".##.");
 
 static void draw_icon(const struct icon *icon, int x, int center_y) {
     int top = center_y - icon->height / 2;
@@ -641,8 +648,11 @@ static void draw_pet(void) {
         }
         break;
     case PET_TYPING:
-        eyes = &icon_eye_bright;
-        mouth = frame == 0 ? &icon_mouth_grin : &icon_mouth_open;
+        // It smiles now and then.
+        if (frame == 0) {
+            eyes = &icon_eye_happy;
+            mouth = &icon_mouth_open;
+        }
         break;
     case PET_DANCING:
         // It jumps to one side, lands flat in the middle and jumps to the other.
@@ -667,7 +677,7 @@ static void draw_pet(void) {
     }
 
     // Behind the calculator, the face has to stay above it.
-    int top = pet.mood == PET_CALCULATING ? 81 : bottom - body->height + 1;
+    int top = pet.mood == PET_CALCULATING ? 79 : bottom - body->height + 1;
 
     if (pet.tired && pet.mood != PET_ASLEEP) {
         bool closed = eyes == &icon_eye_blink || eyes == &icon_eye_closed;
@@ -676,11 +686,15 @@ static void draw_pet(void) {
         if (pet.mood != PET_YAWNING) {
             mouth = &icon_mouth_tired;
         }
+        if (pet.mood == PET_CALCULATING) {
+            // The bags don't fit in the glasses.
+            eyes = &icon_eye_sleepy;
+        }
         // The battery blinks and the sweat runs down.
         if (frame % 2 == 0) {
             draw_centered(&icon_battery_empty, VIEW_W / 2 - 1, 63);
         }
-        draw_icon(&icon_drop, 29, top - 4 + frame % 4);
+        draw_icon(&icon_drop, 29, top - 2 + frame % 4);
     }
 
     draw_centered(body, x, top + body->height / 2);
@@ -689,15 +703,16 @@ static void draw_pet(void) {
         clear(x - 5, top, 11, 1);
         draw_icon(&icon_nightcap, x - 12, top - 3);
     }
-    draw_centered(eyes, x - 6 + look, top + 6);
-    draw_mirrored(eyes, x + 5 + look, top + 6);
-    draw_centered(mouth, x + look, top + 9);
-    if (!pet.tired) {
-        draw_icon(&icon_cheek, x - 11, top + body->height / 2 + 2);
-        draw_icon(&icon_cheek, x + 8, top + body->height / 2 + 2);
+    draw_centered(eyes, x - 6 + look, top + 7);
+    draw_mirrored(eyes, x + 5 + look, top + 7);
+    draw_centered(mouth, x + look, top + (pet.mood == PET_CALCULATING ? 11 : 10));
+    if (!pet.tired && pet.mood != PET_CALCULATING) {
+        draw_icon(&icon_cheek, x - 10, top + 11);
+        draw_icon(&icon_cheek, x + 7, top + 11);
     }
 
     if (pet.mood == PET_CALCULATING) {
+        draw_icon(&icon_glasses, x - 11, top + 7);
         draw_calculator(x, 92, pet.sum);
         // Its hands, holding it.
         fill(x - 10, 93, 3, 2);
