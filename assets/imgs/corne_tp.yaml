@@ -1,7 +1,7 @@
 layout: {zmk_keyboard: corne_tp}
 layers:
   WRITE:
-  - TAB
+  - $$mdi:keyboard-tab$$
   - Q
   - W
   - E
@@ -12,8 +12,8 @@ layers:
   - I
   - O
   - P
-  - BSPC
-  - CAPS
+  - {t: '$$mdi:backspace$$', type: backspace}
+  - $$mdi:apple-keyboard-caps$$
   - A
   - S
   - D
@@ -25,7 +25,7 @@ layers:
   - L
   - Ñ
   - {t: ´, s: ¨}
-  - LSHFT
+  - $$mdi:apple-keyboard-shift$$
   - Z
   - X
   - C
@@ -33,72 +33,72 @@ layers:
   - B
   - N
   - M
-  - {t: ',', s: ;}
-  - {t: ., s: ':'}
+  - {t: ',', h: „, s: ;}
+  - {t: ., h: …, s: ':'}
   - {t: '-', s: _}
   - {t: ¡, s: ¿}
-  - LCTRL
-  - LGUI
+  - $$mdi:apple-keyboard-control$$
+  - $$mdi:apple-keyboard-command$$
   - Symbols
   - Numbers
-  - SPACE
-  - {t: ENTER, h: RALT}
+  - $$mdi:keyboard-space$$
+  - {t: '$$mdi:keyboard-return$$', h: '$$mdi:apple-keyboard-option$$'}
   Symbols:
-  - ''
+  - {type: none}
   - (
   - )
   - '['
   - ']'
   - '*'
-  - ''
-  - ''
-  - UP
-  - ''
-  - ''
+  - {type: none}
+  - {type: none}
+  - $$mdi:arrow-up-bold$$
+  - {type: none}
+  - {type: none}
   - {t: '''', s: '?'}
-  - ''
+  - {type: none}
   - '`'
   - +
   - '{'
   - '}'
   - \
-  - ''
-  - LEFT
-  - DOWN
-  - RIGHT
-  - ''
-  - ''
-  - {t: ▽, type: trans}
-  - ''
-  - {t: º, s: ª}
+  - {type: none}
+  - $$mdi:arrow-left-bold$$
+  - $$mdi:arrow-down-bold$$
+  - $$mdi:arrow-right-bold$$
+  - {type: none}
+  - {type: none}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {type: none}
+  - {t: º, h: \, s: ª}
   - <
   - '>'
   - '|'
   - '@'
   - '#'
-  - ''
-  - ''
-  - ''
-  - ''
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   - {type: held}
   - Config
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   Numbers:
-  - ESC
-  - {t: '1', s: '!'}
-  - {t: '2', s: '"'}
-  - {t: '3', s: ·}
-  - {t: '4', s: $}
-  - {t: '5', s: '%'}
-  - {t: '6', s: '&'}
-  - {t: '7', s: /}
-  - {t: '8', s: (}
-  - {t: '9', s: )}
-  - {t: '0', s: '='}
-  - DEL
+  - $$mdi:keyboard-esc$$
+  - {t: '1', h: '|', s: '!'}
+  - {t: '2', h: '@', s: '"'}
+  - {t: '3', h: '#', s: ·}
+  - {t: '4', h: ¢, s: $}
+  - {t: '5', h: ∞, s: '%'}
+  - {t: '6', h: ¬, s: '&'}
+  - {t: '7', h: ÷, s: /}
+  - {t: '8', h: “, s: (}
+  - {t: '9', h: ”, s: )}
+  - {t: '0', h: ≠, s: '='}
+  - $$mdi:backspace-reverse-outline$$
   - F1
   - F2
   - F3
@@ -111,64 +111,64 @@ layers:
   - F10
   - F11
   - F12
-  - {t: ▽, type: trans}
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   - Config
   - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   Config:
-  - OUT TOG
-  - {t: BT, h: '0'}
-  - {t: BT, h: '1'}
-  - {t: BT, h: '2'}
-  - {t: BT, h: '3'}
-  - {t: BT, h: '4'}
-  - MUTE
-  - VOL DN
-  - VOL UP
-  - ''
-  - ''
-  - 'OFF'
-  - RESET
-  - ''
-  - ''
-  - BT CLR
-  - BT CLR ALL
-  - ''
-  - ''
-  - PREV
-  - PP
-  - NEXT
-  - ''
-  - RESET
-  - BOOT
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - BRI DN
-  - BRI UP
-  - ''
-  - ''
-  - BOOT
-  - ''
-  - ''
+  - {t: '$$mdi:toggle-switch$$', h: '$$mdi:bluetooth$$', s: '$$mdi:usb$$'}
+  - {h: '1', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '2', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '3', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '4', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '5', s: '$$mdi:bluetooth-connect$$'}
+  - $$mdi:volume-off$$
+  - $$mdi:volume-low$$
+  - $$mdi:volume-high$$
+  - {type: none}
+  - {type: none}
+  - $$mdi:power-standby$$
+  - {t: '$$mdi:backup-restore$$', type: bootloader}
+  - {type: none}
+  - {type: none}
+  - $$mdi:bluetooth-off$$
+  - {t: '$$mdi:bluetooth-off$$', h: ALL}
+  - {type: none}
+  - {type: none}
+  - $$mdi:skip-previous$$
+  - $$mdi:play-pause$$
+  - $$mdi:skip-next$$
+  - {type: none}
+  - {t: '$$mdi:backup-restore$$', type: bootloader}
+  - $$mdi:progress-download$$
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - $$mdi:brightness-5$$
+  - $$mdi:brightness-7$$
+  - {type: none}
+  - {type: none}
+  - $$mdi:progress-download$$
+  - {type: none}
+  - {type: none}
   - {type: held}
   - {type: held}
-  - ''
-  - ''
+  - {type: none}
+  - {type: none}
