@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: corne_tp}
 layers:
-  base:
+  WRITE:
   - TAB
   - Q
   - W
@@ -23,8 +23,8 @@ layers:
   - J
   - K
   - L
-  - '&ntilde'
-  - '&acut'
+  - Ñ
+  - {t: ´, s: ¨}
   - LSHFT
   - Z
   - X
@@ -33,78 +33,35 @@ layers:
   - B
   - N
   - M
-  - {t: ',', h: ;}
-  - {t: ., h: ':'}
-  - LALT
-  - ESC
-  - LCTRL
+  - {t: ',', s: ;}
+  - {t: ., s: ':'}
+  - {t: '-', s: _}
+  - {t: ¡, s: ¿}
+  - {t: SPACE, h: LCTRL}
   - LGUI
-  - numav
-  - sym
+  - Symbols
+  - Numbers
   - SPACE
-  - ENTER
-  sym:
-  - {t: ▽, type: trans}
-  - {t: '!', h: '|'}
-  - '@'
-  - '#'
-  - $
-  - '%'
-  - ^
-  - '&'
-  - '*'
-  - '&inv_qmark'
-  - '?'
-  - DEL
-  - {t: ▽, type: trans}
+  - {t: ENTER, h: RALT}
+  Symbols:
+  - ''
   - (
   - )
-  - '{'
-  - '}'
-  - '='
-  - +
   - '['
   - ']'
-  - \
-  - /
-  - ''
-  - {t: ▽, type: trans}
-  - <
-  - '>'
-  - '&inv_excl'
-  - '&euro'
-  - '`'
-  - ''''
-  - '"'
-  - '-'
-  - _
-  - '&ntilde_caps'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - sys
-  - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  numav:
-  - {t: ▽, type: trans}
-  - '7'
-  - '8'
-  - '9'
-  - HOME
-  - END
+  - '*'
   - ''
   - ''
   - UP
   - ''
   - ''
-  - DEL
-  - {t: ▽, type: trans}
-  - '4'
-  - '5'
-  - '6'
-  - PG UP
-  - PG DN
+  - {t: '''', s: '?'}
+  - ''
+  - '`'
+  - +
+  - '{'
+  - '}'
+  - \
   - ''
   - LEFT
   - DOWN
@@ -112,60 +69,103 @@ layers:
   - ''
   - ''
   - {t: ▽, type: trans}
-  - '1'
-  - '2'
-  - '3'
-  - '0'
+  - ''
+  - {t: º, s: ª}
+  - <
+  - '>'
+  - '|'
+  - '@'
+  - '#'
   - ''
   - ''
   - ''
   - ''
-  - ''
-  - ''
-  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
-  - sys
+  - Config
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  sys:
+  Numbers:
+  - ESC
+  - {t: '1', s: '!'}
+  - {t: '2', s: '"'}
+  - {t: '3', s: ·}
+  - {t: '4', s: $}
+  - {t: '5', s: '%'}
+  - {t: '6', s: '&'}
+  - {t: '7', s: /}
+  - {t: '8', s: (}
+  - {t: '9', s: )}
+  - {t: '0', s: '='}
+  - DEL
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Config
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Config:
   - OUT TOG
-  - BT CLR ALL
+  - {t: BT, h: '0'}
+  - {t: BT, h: '1'}
   - ''
   - ''
   - ''
-  - BT CLR
-  - ''
-  - BRI DN
-  - BRI UP
-  - ''
-  - ''
-  - '&soft_off'
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - BT NXT
   - MUTE
   - VOL DN
   - VOL UP
   - ''
   - ''
+  - 'OFF'
+  - RESET
   - ''
   - ''
+  - BT CLR
+  - BT CLR ALL
   - ''
   - ''
-  - ''
-  - ''
-  - BT PRV
-  - PP
   - PREV
+  - PP
   - NEXT
   - ''
+  - RESET
+  - BOOT
   - ''
   - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - BRI DN
+  - BRI UP
+  - ''
+  - ''
+  - BOOT
   - ''
   - ''
   - {type: held}

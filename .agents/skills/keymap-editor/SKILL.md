@@ -102,10 +102,10 @@ Current layer definitions (indices are `#define`d at the top of the file):
 
 | Index | Name    | Purpose |
 |-------|---------|---------|
-| 0     | DEFAULT | QWERTY base layer |
-| 1     | NUMBER  | Numbers and symbols |
-| 2     | FN      | Function / numpad |
-| 3     | HOTKEY  | BT profiles, output toggle, soft off |
+| 0     | WRITE   | Spanish QWERTY base layer |
+| 1     | SYMBOLS | Symbols and arrows |
+| 2     | NUMBERS | Esc, numbers, Delete, F1–F12 |
+| 3     | CONFIG  | Bluetooth, media, volume, brightness, reset, soft off |
 
 ### Step 4: Understand the user's request
 
