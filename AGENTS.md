@@ -12,10 +12,11 @@ This is **not** a typical software project. There is no application code, packag
 build.yaml                        # GitHub Actions build matrix (boards + shields)
 config/
   west.yml                        # West manifest — pulls zmk + azoteq trackpad driver
-  corne_tp.keymap                 # Keymap: 4 layers (DEFAULT, NUMBER, FN, HOTKEY)
+  corne_tp.keymap                 # Keymap: 4 layers (WRITE, SYMBOLS, NUMBERS, CONFIG)
   corne_tp_left.conf              # User-level Kconfig overrides for left half
   corne_tp_right.conf             # User-level Kconfig overrides for right half
-  KEYMAP.md                       # (placeholder) Keymap documentation
+  keys_es.h                       # Spanish ISO keycodes
+  KEYMAP.md                       # Keymap documentation
   boards/shields/corne_tp/        # Custom shield definition
     corne_tp.dtsi                 # Shared devicetree (matrix, OLED, trackpad split input)
     corne_tp-layouts.dtsi         # Physical key layout metadata
@@ -60,12 +61,12 @@ Defined in `config/west.yml`:
 
 ## Keymap
 
-The keymap is in `config/corne_tp.keymap` (Devicetree format). Four layers:
+The keymap is in `config/corne_tp.keymap` (Devicetree format). It mirrors the [Sofle](https://github.com/LazulDev/sofle) keymap and expects the Spanish ISO input source on macOS. Use the `ES_*` keycodes in `config/keys_es.h`. Four layers:
 
-- **0 DEFAULT** — QWERTY base. Left thumb: right-click, Ctrl/Enter, layer 1 (NUMBER). Right thumb: Backspace, layer 3 (HOTKEY), left-click.
-- **1 NUMBER** — Numbers row, symbols, braces/brackets.
-- **2 FN** — Function/numpad hybrid.
-- **3 HOTKEY** — BT profile select (0–4), output toggle, BT clear, soft off.
+- **0 WRITE** — Spanish QWERTY base. Left thumb: Ctrl, Cmd, layer 1. Right thumb: layer 2, Space, Enter/Option.
+- **1 SYMBOLS** — Symbols and arrows.
+- **2 NUMBERS** — Esc, numbers, Delete and F1–F12.
+- **3 CONFIG** — Bluetooth, output toggle, media, volume, brightness, reset, bootloader, soft off. Opened from layers 1 and 2.
 
 When editing the keymap, preserve the ASCII-art column alignment comments. Each layer has a 6×3 + 3 thumb grid per half. Bindings use ZMK behavior shorthands (`&kp`, `&mt`, `&trans`, `&bt`, `&mkp`, `&mo`, `&out`, `&soft_off`).
 

@@ -1,7 +1,7 @@
 layout: {zmk_keyboard: corne_tp}
 layers:
-  base:
-  - TAB
+  WRITE:
+  - $$mdi:keyboard-tab$$
   - Q
   - W
   - E
@@ -12,8 +12,8 @@ layers:
   - I
   - O
   - P
-  - BSPC
-  - CAPS
+  - {t: '$$mdi:backspace$$', type: backspace}
+  - $$mdi:apple-keyboard-caps$$
   - A
   - S
   - D
@@ -23,9 +23,9 @@ layers:
   - J
   - K
   - L
-  - '&ntilde'
-  - '&acut'
-  - LSHFT
+  - Ñ
+  - {t: ´, s: ¨}
+  - $$mdi:apple-keyboard-shift$$
   - Z
   - X
   - C
@@ -33,142 +33,142 @@ layers:
   - B
   - N
   - M
-  - {t: ',', h: ;}
-  - {t: ., h: ':'}
-  - LALT
-  - ESC
-  - LCTRL
-  - LGUI
-  - numav
-  - sym
-  - SPACE
-  - ENTER
-  sym:
-  - {t: ▽, type: trans}
-  - {t: '!', h: '|'}
-  - '@'
-  - '#'
-  - $
-  - '%'
-  - ^
-  - '&'
-  - '*'
-  - '&inv_qmark'
-  - '?'
-  - DEL
-  - {t: ▽, type: trans}
+  - {t: ',', s: ;}
+  - {t: ., s: ':'}
+  - {t: '-', s: _}
+  - {t: ¡, s: ¿}
+  - $$mdi:apple-keyboard-control$$
+  - $$mdi:apple-keyboard-command$$
+  - Symbols
+  - Numbers
+  - $$mdi:keyboard-space$$
+  - {t: '$$mdi:keyboard-return$$', h: '$$mdi:apple-keyboard-option$$'}
+  Symbols:
+  - {type: none}
   - (
   - )
-  - '{'
-  - '}'
-  - '='
-  - +
   - '['
   - ']'
+  - '*'
+  - {type: none}
+  - {type: none}
+  - $$mdi:arrow-up-bold$$
+  - {type: none}
+  - {type: none}
+  - {t: '''', s: '?'}
+  - {type: none}
+  - '`'
+  - +
+  - '{'
+  - '}'
   - \
-  - /
-  - ''
-  - {t: ▽, type: trans}
+  - {type: none}
+  - $$mdi:arrow-left-bold$$
+  - $$mdi:arrow-down-bold$$
+  - $$mdi:arrow-right-bold$$
+  - {type: none}
+  - {type: none}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {type: none}
+  - {t: º, h: \, s: ª}
   - <
   - '>'
-  - '&inv_excl'
-  - '&euro'
-  - '`'
-  - ''''
-  - '"'
-  - '-'
-  - _
-  - '&ntilde_caps'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - sys
+  - '|'
+  - '@'
+  - '#'
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
   - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  numav:
-  - {t: ▽, type: trans}
-  - '7'
-  - '8'
-  - '9'
-  - HOME
-  - END
-  - ''
-  - ''
-  - UP
-  - ''
-  - ''
-  - DEL
-  - {t: ▽, type: trans}
-  - '4'
-  - '5'
-  - '6'
-  - PG UP
-  - PG DN
-  - ''
-  - LEFT
-  - DOWN
-  - RIGHT
-  - ''
-  - ''
-  - {t: ▽, type: trans}
-  - '1'
-  - '2'
-  - '3'
-  - '0'
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Config
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  Numbers:
+  - $$mdi:keyboard-esc$$
+  - {t: '1', h: '|', s: '!'}
+  - {t: '2', h: '@', s: '"'}
+  - {t: '3', h: '#', s: ·}
+  - {t: '4', s: $}
+  - {t: '5', s: '%'}
+  - {t: '6', h: ¬, s: '&'}
+  - {t: '7', s: /}
+  - {t: '8', s: (}
+  - {t: '9', s: )}
+  - {t: '0', s: '='}
+  - $$mdi:backspace-reverse-outline$$
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - {t: $$layer-pass-through$$, type: trans}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  - Config
   - {type: held}
-  - sys
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  sys:
-  - OUT TOG
-  - BT CLR ALL
-  - ''
-  - ''
-  - ''
-  - BT CLR
-  - ''
-  - BRI DN
-  - BRI UP
-  - ''
-  - ''
-  - '&soft_off'
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - BT NXT
-  - MUTE
-  - VOL DN
-  - VOL UP
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - BT PRV
-  - PP
-  - PREV
-  - NEXT
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
+  - {t: $$layer-pass-through$$, type: trans}
+  - {t: $$layer-pass-through$$, type: trans}
+  Config:
+  - {t: '$$mdi:toggle-switch$$', h: '$$mdi:bluetooth$$', s: '$$mdi:usb$$'}
+  - {h: '1', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '2', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '3', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '4', s: '$$mdi:bluetooth-connect$$'}
+  - {h: '5', s: '$$mdi:bluetooth-connect$$'}
+  - $$mdi:volume-off$$
+  - $$mdi:volume-low$$
+  - $$mdi:volume-high$$
+  - {type: none}
+  - {type: none}
+  - $$mdi:power-standby$$
+  - {t: '$$mdi:backup-restore$$', type: bootloader}
+  - {type: none}
+  - {type: none}
+  - $$mdi:bluetooth-off$$
+  - {t: '$$mdi:bluetooth-off$$', h: ALL}
+  - {type: none}
+  - {type: none}
+  - $$mdi:skip-previous$$
+  - $$mdi:play-pause$$
+  - $$mdi:skip-next$$
+  - {type: none}
+  - {t: '$$mdi:backup-restore$$', type: bootloader}
+  - $$mdi:progress-download$$
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - $$mdi:brightness-5$$
+  - $$mdi:brightness-7$$
+  - {type: none}
+  - {type: none}
+  - $$mdi:progress-download$$
+  - {type: none}
+  - {type: none}
   - {type: held}
   - {type: held}
-  - ''
-  - ''
+  - {type: none}
+  - {type: none}

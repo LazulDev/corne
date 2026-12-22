@@ -11,135 +11,107 @@
 
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 #include <dt-bindings/zmk/pointing.h>
+#ifndef KEYMAP_DRAWER // Preserve ES_* names for the diagram legends.
+#include "keys_es.h"
+#endif
 
-#define BASE   0
-#define SYM    1
-#define NUMAV  2
-#define SYS    3
+#define WRITE   0
+#define SYMBOLS 1
+#define NUMBERS 2
+#define CONFIG  3
 
 / {
 
     macros {
-        inv_qmark: inv_qmark {
+        backtick: backtick {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LALT &kp LSHFT>
-                , <&macro_tap &kp FSLH>
-                , <&macro_release &kp LSHFT &kp LALT>
-                ;
-        };
-        inv_excl: inv_excl {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LALT>
-                , <&macro_tap &kp N1>
-                , <&macro_release &kp LALT>
-                ;
-        };
-        ntilde: ntilde {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LALT>
-                , <&macro_tap &kp N>
-                , <&macro_release &kp LALT>
-                ;
-        };
-        ntilde_caps: ntilde_caps {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LALT &kp LSHFT>
-                , <&macro_tap &kp N>
-                , <&macro_release &kp LSHFT &kp LALT>
-                ;
-        };
-        euro: euro {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LALT &kp LSHFT>
-                , <&macro_tap &kp N2>
-                , <&macro_release &kp LSHFT &kp LALT>
-                ;
-        };
-        acut: acut {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LALT>
-                , <&macro_tap &kp E>
-                , <&macro_release &kp LALT>
-                ;
+            bindings = <&macro_tap &kp ES_GRAVE &kp SPACE>;
         };
     };
 
     behaviors {
-        ht: hold_tap {
+        // Thumb key: tap for the second key, hold for the modifier
+        tht: thumb_hold_tap {
             compatible = "zmk,behavior-hold-tap";
-            label = "HOLD_TAP";
             #binding-cells = <2>;
             tapping-term-ms = <200>;
-            quick-tap-ms = <0>;
-            flavor = "tap-preferred";
+            quick-tap-ms = <175>;
+            flavor = "balanced";
             bindings = <&kp>, <&kp>;
+        };
+
+        spanish_open_punctuation: spanish_open_punctuation {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+            bindings = <&kp ES_IEXCL>, <&kp ES_IQMARK>;
+        };
+
+        spanish_question_quote: spanish_question_quote {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+            bindings = <&kp ES_SINGLE_QUOTE>, <&kp ES_QMARK>;
+        };
+
+        spanish_minus_underscore: spanish_minus_underscore {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+            bindings = <&kp ES_MINUS>, <&kp ES_UNDER>;
         };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
-        base_layer {
+        write_layer {
+            display-name = "WRITE";
             bindings = <
-// ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮   ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮
-    &kp TAB    &kp Q       &kp W       &kp E       &kp R       &kp T          &kp Y       &kp U       &kp I       &kp O       &kp P       &kp BSPC
-    &kp CAPS   &kp A       &kp S       &kp D       &kp F       &kp G          &kp H       &kp J       &kp K       &kp L       &ntilde     &acut
-    &kp LSHFT  &kp Z       &kp X       &kp C       &kp V       &kp B          &kp N       &kp M       &ht SEMI COMMA &ht COLON DOT &kp LALT &kp ESC
-//                                                                                                                                  ^^^^ Option en macOS
-// ╰───────────┴───────────┴───────────┤                                                                           ├───────────┴───────────┴───────────╯
-                                         &kp LCTRL &kp LGUI    &mo NUMAV       &mo SYM     &kp SPACE   &kp ENTER
-//                                      ╰───────────┴───────────┴───────────╯   ╰───────────┴───────────┴───────────╯
+// ╭──────────┬──────┬──────┬──────────┬─────────┬────────────╮   ╭────────────┬──────────┬────────────────┬────────┬──────────────────────────┬──────────────────────────╮
+    &kp TAB    &kp Q  &kp W  &kp E      &kp R     &kp T          &kp Y        &kp U      &kp I            &kp O    &kp P                      &kp BSPC
+    &kp CAPS   &kp A  &kp S  &kp D      &kp F     &kp G          &kp H        &kp J      &kp K            &kp L    &kp ES_N_TILDE             &kp ES_ACUTE
+    &kp LSHFT  &kp Z  &kp X  &kp C      &kp V     &kp B          &kp N        &kp M      &kp COMMA        &kp DOT  &spanish_minus_underscore  &spanish_open_punctuation
+// ╰──────────┴──────┴──────┴──────────┴─────────┴────────────╯   ╰────────────┴──────────┴────────────────┴────────┴──────────────────────────┴──────────────────────────╯
+                             &kp LCTRL  &kp LGUI  &mo SYMBOLS    &mo NUMBERS  &kp SPACE  &tht RALT ENTER
             >;
         };
 
-        sym_layer {
+        symbols_layer {
+            display-name = "Symbols";
             bindings = <
-// ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮   ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮
-    &trans    &ht PIPE EXCL &kp AT    &kp HASH    &kp DLLR    &kp PRCNT       &kp CARET   &kp AMPS    &kp STAR    &inv_qmark  &kp QMARK    &kp DEL
-    &trans     &kp LPAR    &kp RPAR    &kp LBRC    &kp RBRC    &kp EQUAL       &kp PLUS    &kp LBKT    &kp RBKT    &kp BSLH    &kp FSLH     &none
-    &trans     &kp LT      &kp GT      &inv_excl   &euro       &kp GRAVE       &kp SQT     &kp DQT     &kp MINUS   &kp UNDER   &ntilde_caps &trans
-// ╰───────────┴───────────┴───────────┤                                                                           ├───────────┴───────────┴───────────╯
-                                         &trans     &trans      &mo SYS         &trans      &trans      &trans
-//                                      ╰───────────┴───────────┴───────────╯   ╰───────────┴───────────┴───────────╯
+// ╭───────┬────────────┬─────────────────────┬────────────┬──────────────┬─────────────────────────╮   ╭───────────┬────────────┬─────────┬──────────┬──────┬────────────────────────╮
+    &none   &kp ES_LPAR  &kp ES_RPAR           &kp ES_LBKT  &kp ES_RBKT    &kp ES_STAR                 &none       &none        &kp UP    &none      &none  &spanish_question_quote
+    &none   &backtick    &kp ES_PLUS           &kp ES_LBRC  &kp ES_RBRC    &kp RA(NON_US_BACKSLASH)    &none       &kp LEFT     &kp DOWN  &kp RIGHT  &none  &none
+    &trans  &none        &kp NON_US_BACKSLASH  &kp GRAVE    &kp LS(GRAVE)  &kp ES_PIPE                 &kp ES_AT   &kp ES_HASH  &none     &none      &none  &none
+// ╰───────┴────────────┴─────────────────────┴────────────┴──────────────┴─────────────────────────╯   ╰───────────┴────────────┴─────────┴──────────┴──────┴────────────────────────╯
+                                               &trans       &trans         &trans                      &mo CONFIG  &trans       &trans
             >;
         };
 
-        numav_layer {
+        numbers_layer {
+            display-name = "Numbers";
             bindings = <
-// ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮   ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮
-    &trans      &kp N7      &kp N8      &kp N9      &kp HOME    &kp END        &none       &none       &kp UP      &none       &none       &kp DEL
-    &trans      &kp N4      &kp N5      &kp N6      &kp PG_UP   &kp PG_DN      &none       &kp LEFT    &kp DOWN    &kp RIGHT   &none       &none
-    &trans      &kp N1      &kp N2      &kp N3      &kp N0      &none          &none       &none       &none       &none       &none       &trans
-// ╰───────────┴───────────┴───────────┤                                                                           ├───────────┴───────────┴───────────╯
-                                         &trans     &trans     &trans           &mo SYS     &trans      &trans
-//                                      ╰───────────┴───────────┴───────────╯   ╰───────────┴───────────┴───────────╯
+// ╭────────┬───────┬───────┬───────┬───────┬───────────╮   ╭───────┬───────┬───────┬────────┬────────┬────────╮
+    &kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5        &kp N6  &kp N7  &kp N8  &kp N9   &kp N0   &kp DEL
+    &kp F1   &kp F2  &kp F3  &kp F4  &kp F5  &kp F6        &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+    &trans   &none   &none   &none   &none   &none         &none   &none   &none   &none    &none    &none
+// ╰────────┴───────┴───────┴───────┴───────┴───────────╯   ╰───────┴───────┴───────┴────────┴────────┴────────╯
+                             &trans  &trans  &mo CONFIG    &trans  &trans  &trans
             >;
         };
 
-        sys_layer {
+        config_layer {
+            display-name = "Config";
             bindings = <
-// ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮   ╭───────────┬───────────┬───────────┬───────────┬───────────┬───────────╮
-    &out OUT_TOG &bt BT_CLR_ALL &none  &none       &none       &bt BT_CLR      &none       &kp C_BRI_DN &kp C_BRI_UP &none     &none       &soft_off
-    &none       &none       &none      &none       &none       &bt BT_NXT      &kp C_MUTE  &kp C_VOL_DN &kp C_VOL_UP &none     &none       &none
-    &none        &none      &none      &none       &none       &bt BT_PRV      &kp C_PP    &kp C_PREV   &kp C_NEXT  &none      &none       &none
-// ╰───────────┴───────────┴───────────┤                                                                           ├───────────┴───────────┴───────────╯
-                                         &none      &none       &none           &none      &none      &none
-//                                      ╰───────────┴───────────┴───────────╯   ╰───────────┴───────────┴───────────╯
+// ╭─────────────┬─────────────┬─────────────┬─────────────┬───────────────┬─────────────╮   ╭───────────┬─────────────┬─────────────┬───────────┬──────┬────────────╮
+    &out OUT_TOG  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4    &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &none       &none  &soft_off
+    &sys_reset    &none         &none         &bt BT_CLR    &bt BT_CLR_ALL  &none           &none       &kp C_PREV    &kp C_PP      &kp C_NEXT  &none  &sys_reset
+    &bootloader   &none         &none         &none         &none           &none           &none       &kp C_BRI_DN  &kp C_BRI_UP  &none       &none  &bootloader
+// ╰─────────────┴─────────────┴─────────────┴─────────────┴───────────────┴─────────────╯   ╰───────────┴─────────────┴─────────────┴───────────┴──────┴────────────╯
+                                              &none         &none           &none           &none       &none         &none
             >;
         };
-
     };
-
 };
