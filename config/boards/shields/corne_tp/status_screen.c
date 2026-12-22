@@ -648,8 +648,8 @@ static void draw_pet(void) {
         }
         break;
     case PET_TYPING:
-        // It smiles now and then.
-        if (frame == 0) {
+        // It laughs for one second out of five.
+        if (frame == 2 || frame == 3) {
             eyes = &icon_eye_happy;
             mouth = &icon_mouth_open;
         }
@@ -726,7 +726,7 @@ static bool pet_is_tired(void) {
            (shown.right > 0 && shown.right <= PET_TIRED_LEVEL);
 }
 
-/* Awake, it blinks and has a look around now and then. The other frames are all the same, and so
+/* Awake or typing, it only moves now and then. The other frames are all the same, and so
  * are these moods without the tired signs: a single number saves sending them to the panel. */
 static uint8_t pet_still_frame(enum pet_mood mood, uint8_t frame) {
     switch (mood) {
@@ -735,6 +735,8 @@ static uint8_t pet_still_frame(enum pet_mood mood, uint8_t frame) {
                : frame == 9 || frame == 10  ? 9
                : frame == 11 || frame == 12 ? 11
                                             : 0;
+    case PET_TYPING:
+        return frame == 2 || frame == 3 ? 2 : 0;
     case PET_YAWNING:
     case PET_CALCULATING:
         return 0;
@@ -749,8 +751,8 @@ static void pet_timer_cb(lv_timer_t *timer) {
         uint8_t steps;
         uint8_t frames;
     } timing[] = {
-        [PET_AWAKE] = {5, 16}, [PET_YAWNING] = {5, 4}, [PET_ASLEEP] = {8, 4},
-        [PET_TYPING] = {5, 2}, [PET_DANCING] = {2, 4}, [PET_CALCULATING] = {5, 4},
+        [PET_AWAKE] = {5, 16},  [PET_YAWNING] = {5, 4}, [PET_ASLEEP] = {8, 4},
+        [PET_TYPING] = {5, 10}, [PET_DANCING] = {2, 4}, [PET_CALCULATING] = {5, 4},
     };
     static uint32_t step;
     static uint32_t seen_keys;
