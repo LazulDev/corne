@@ -20,6 +20,11 @@
 #define NUMBERS 2
 #define CONFIG  3
 
+// Trackpad pinch: zoom in, zoom out
+&trackpad_zoom {
+    bindings = <&kp LG(ES_PLUS)>, <&kp LG(ES_MINUS)>;
+};
+
 / {
 
     macros {

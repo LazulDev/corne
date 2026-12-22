@@ -59,6 +59,13 @@
         natural-scroll-y;
         natural-scroll-x;
 
+        // Raise the distances if pinching zooms too much, lower them if it zooms too little.
+        zoom;
+        zoom-initial-distance = <150>;
+        zoom-consecutive-distance = <200>;
+        zoom-in-code = <TRACKPAD_ZOOM_IN>;
+        zoom-out-code = <TRACKPAD_ZOOM_OUT>;
+
         bottom-beta = <5>;
         stationary-threshold = <5>;
 

@@ -11,7 +11,7 @@ This is **not** a typical software project. Apart from the OLED status screen (`
 ```
 build.yaml                        # GitHub Actions build matrix (boards + shields)
 config/
-  west.yml                        # West manifest — pulls zmk + azoteq trackpad driver
+  west.yml                        # West manifest — pulls zmk
   corne_tp.keymap                 # Keymap: 4 layers (WRITE, SYMBOLS, NUMBERS, CONFIG)
   corne_tp_left.conf              # User-level Kconfig overrides for left half
   corne_tp_right.conf             # User-level Kconfig overrides for right half
@@ -29,6 +29,9 @@ config/
     CMakeLists.txt                 # Builds status_screen.c for the left half
     Kconfig.defconfig              # Default Kconfig (split, BLE, display, LVGL)
     Kconfig.shield                 # Shield selection guards
+drivers/input/                    # Azoteq IQS5xx trackpad driver, with pinch zoom added
+dts/bindings/                     # Devicetree bindings for the trackpad driver
+CMakeLists.txt, Kconfig           # Expose the driver as a Zephyr module (see zephyr/module.yml)
 .github/workflows/
   build.yml                       # CI: builds firmware via zmkfirmware/zmk build-user-config
   keymap-img.yml                  # CI: generates keymap SVGs (assets/imgs/) via keymap-drawer
@@ -50,7 +53,7 @@ To build locally you need the full ZMK/Zephyr toolchain:
 1. Install `west` (`pip install west`)
 2. `west init -l config/` from the repo root
 3. `west update`
-4. Build a half, e.g.: `west build -s zmk/app -b nice_nano//zmk -- -DSHIELD=corne_tp_left -DZMK_CONFIG="$(pwd)/config"`
+4. Build a half, e.g.: `west build -s zmk/app -b nice_nano//zmk -- -DSHIELD=corne_tp_left -DZMK_CONFIG="$(pwd)/config" -DZMK_EXTRA_MODULES="$(pwd)"`
 
 The `.gitignore` excludes local build artifacts: `build/`, `.west/`, `modules/`, `zmk/`, `firmware/`.
 
@@ -59,7 +62,8 @@ The `.gitignore` excludes local build artifacts: `build/`, `.west/`, `modules/`,
 Defined in `config/west.yml`:
 
 - **zmk** — `zmkfirmware/zmk@main` (core firmware + Zephyr RTOS)
-- **zmk-driver-azoteq-iqs5xx** — `AYM1607/zmk-driver-azoteq-iqs5xx@main` (trackpad driver)
+
+The trackpad driver lives in `drivers/input/`. It is a copy of `AYM1607/zmk-driver-azoteq-iqs5xx` (commit `27321f0`, MIT) with pinch zoom added. Do not add the original to `west.yml`, because both define the same driver.
 
 ## Keymap
 

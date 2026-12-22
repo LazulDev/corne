@@ -32,6 +32,19 @@ Configura la fuente de entrada como **Español ISO**, igual que en el Sofle. Con
 | Derecho central | Espacio | — |
 | Derecho exterior | Enter | Opción |
 
+## Trackpad
+
+| Gesto | Acción |
+| --- | --- |
+| Tocar con un dedo | Clic |
+| Tocar con dos dedos | Clic derecho |
+| Tocar y mantener | Arrastrar |
+| Deslizar dos dedos | Desplazarse |
+| Separar dos dedos | Ampliar (Cmd y +) |
+| Juntar dos dedos | Reducir (Cmd y -) |
+
+La sensibilidad del zoom se ajusta con `zoom-initial-distance` y `zoom-consecutive-distance` en `corne_tp_right.overlay`.
+
 ## Diferencias con el Sofle
 
 | Función | Sofle | Corne |
