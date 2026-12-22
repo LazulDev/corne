@@ -4,14 +4,13 @@
  * OLED status screen for the left half, drawn with the thin 5x7 letters of the Sofle. The panel is
  * 128x32 and it is mounted on its side, so everything is laid out as 32x128:
  *
- *   [output]     USB or Bluetooth
- *   o * o o o    Bluetooth profiles
- *
+ *   [output]     USB or Bluetooth, in negative
  *   <    87%     battery of the left half
  *   [bolt] ---   USB power, and a bar with the same level
  *   >    92%     battery of the right half, which does not report whether it is charging
  *        ---
  *
+ *   o * o o o    Bluetooth profiles
  *   LAYER
  */
 
@@ -49,13 +48,17 @@
 #define GLYPH_STEP (GLYPH_W + 1)
 
 /* Vertical center of each row. */
-#define OUTPUT_Y 8
-#define DOTS_Y 24
-#define LEFT_Y 52
-#define RIGHT_Y 76
+#define OUTPUT_Y 7
+#define LEFT_Y 23
+#define RIGHT_Y 45
+#define DOTS_Y 110
 #define LAYER_Y 122
 /* From a battery percentage to its bar. */
 #define BAR_OFFSET 9
+
+/* White block behind the output icon, at the top left corner. */
+#define OUTPUT_W 19
+#define OUTPUT_H 15
 
 #define DOT_SIZE 5
 #define DOT_STEP 6
@@ -82,7 +85,7 @@ static uint8_t __aligned(4) canvas[PALETTE_BYTES + ROW_BYTES * PANEL_H];
 static lv_image_dsc_t canvas_dsc;
 static lv_obj_t *canvas_image;
 
-static void pixel(int x, int y) {
+static void set_pixel(int x, int y, bool on) {
     if (x < 0 || x >= VIEW_W || y < 0 || y >= VIEW_H) {
         return;
     }
@@ -90,8 +93,12 @@ static void pixel(int x, int y) {
     // The start of the panel is at the top of the view, and its first row at the right.
     int row = PANEL_H - 1 - x;
 
-    canvas[PALETTE_BYTES + row * ROW_BYTES + y / 8] |= 0x80 >> (y % 8);
+    uint8_t *byte = &canvas[PALETTE_BYTES + row * ROW_BYTES + y / 8];
+
+    WRITE_BIT(*byte, 7 - y % 8, on);
 }
+
+static void pixel(int x, int y) { set_pixel(x, y, true); }
 
 static void fill(int x, int y, int width, int height) {
     for (int j = 0; j < height; j++) {
@@ -138,21 +145,21 @@ ICON(icon_bt,   //
      "...##..", //
      "...#...");
 
-/* Bonded, but the device is not connected. Padded to keep the symbol in the center. */
-ICON(icon_bt_offline,         //
-     "..........#..........", //
-     "..........##.........", //
-     "..........#.#........", //
-     ".......#..#..#.......", //
-     "........#.#.#...#...#", //
-     ".........###.....#.#.", //
-     "..........#.......#..", //
-     ".........###.....#.#.", //
-     "........#.#.#...#...#", //
-     ".......#..#..#.......", //
-     "..........#.#........", //
-     "..........##.........", //
-     "..........#..........");
+/* Bonded, but the device is not connected. As wide as the block, with the symbol in the center. */
+ICON(icon_bt_offline,       //
+     ".........#.........", //
+     ".........##........", //
+     ".........#.#.......", //
+     "......#..#..#......", //
+     ".......#.#.#.......", //
+     "........###....#.#.", //
+     ".........#......#..", //
+     "........###....#.#.", //
+     ".......#.#.#.......", //
+     "......#..#..#......", //
+     ".........#.#.......", //
+     ".........##........", //
+     ".........#.........");
 
 /* Nothing paired in this profile yet: waves, it can be found. */
 ICON(icon_bt_open,    //
@@ -192,13 +199,13 @@ ICON(icon_bolt, //
      ".#...",   //
      "#....");
 
-static void draw_icon(const struct icon *icon, int x, int center_y) {
+static void draw_icon(const struct icon *icon, int x, int center_y, bool on) {
     int top = center_y - icon->height / 2;
 
     for (int j = 0; j < icon->height; j++) {
         for (int i = 0; icon->rows[j][i]; i++) {
             if (icon->rows[j][i] == '#') {
-                pixel(x + i, top + j);
+                set_pixel(x + i, top + j, on);
             }
         }
     }
@@ -248,9 +255,13 @@ static void draw_output(const struct status_state *state) {
     };
 
     const struct icon *icon = icons[state->output];
-    int dots_width = (ZMK_BLE_PROFILE_COUNT - 1) * DOT_STEP + DOT_SIZE;
 
-    draw_icon(icon, (VIEW_W - (int)strlen(icon->rows[0])) / 2, OUTPUT_Y);
+    fill(0, 0, OUTPUT_W, OUTPUT_H);
+    draw_icon(icon, (OUTPUT_W - (int)strlen(icon->rows[0])) / 2, OUTPUT_Y, false);
+}
+
+static void draw_profiles(const struct status_state *state) {
+    int dots_width = (ZMK_BLE_PROFILE_COUNT - 1) * DOT_STEP + DOT_SIZE;
 
     for (int i = 0; i < ZMK_BLE_PROFILE_COUNT; i++) {
         int x = (VIEW_W - dots_width) / 2 + i * DOT_STEP;
@@ -282,9 +293,9 @@ static void draw_battery(const struct icon *side, int center_y, uint8_t level, b
     int bar_y = center_y + BAR_OFFSET;
     char text[5];
 
-    draw_icon(side, 1, center_y);
+    draw_icon(side, 0, center_y, true);
     if (charging) {
-        draw_icon(&icon_bolt, 0, bar_y);
+        draw_icon(&icon_bolt, 0, bar_y, true);
     }
 
     // A thin line for the whole charge, thicker up to the current level.
@@ -306,9 +317,10 @@ static void status_update_cb(struct status_state state) {
     memset(canvas + PALETTE_BYTES, 0, ROW_BYTES * PANEL_H);
 
     draw_output(&state);
-    draw_layer(&state);
     draw_battery(&icon_left, LEFT_Y, state.left, state.usb_powered);
     draw_battery(&icon_right, RIGHT_Y, state.right, false);
+    draw_profiles(&state);
+    draw_layer(&state);
 
     lv_obj_invalidate(canvas_image);
 }

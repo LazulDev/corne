@@ -13,8 +13,8 @@ Custom ZMK firmware for a Corne 42-key split keyboard with trackpad.
 The OLED is read upright, as 32x128. It shows, from top to bottom:
 
 - **Output icon**: USB or Bluetooth. A small x next to the Bluetooth icon means the paired device is not connected, waves around it mean that the profile has nothing paired yet, and a lone x means there is no output.
-- **Dots**: the five Bluetooth profiles. The big dot is the active one.
 - **Battery** of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected. The bolt appears while the left half has USB power.
+- **Dots**: the five Bluetooth profiles. The big dot is the active one.
 - **Layer**: name of the active layer. Only the first 5 letters fit.
 
 ## Keymap Layout
