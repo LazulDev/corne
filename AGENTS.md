@@ -63,7 +63,7 @@ Defined in `config/west.yml`:
 
 The keymap is in `config/corne_tp.keymap` (Devicetree format). It mirrors the [Sofle](https://github.com/LazulDev/sofle) keymap and expects the Spanish ISO input source on macOS. Use the `ES_*` keycodes in `config/keys_es.h`. Four layers:
 
-- **0 WRITE** — Spanish QWERTY base. Left thumb: Space/Ctrl, Cmd, layer 1. Right thumb: layer 2, Space, Enter/Option.
+- **0 WRITE** — Spanish QWERTY base. Left thumb: Ctrl, Cmd, layer 1. Right thumb: layer 2, Space, Enter/Option.
 - **1 SYMBOLS** — Symbols and arrows.
 - **2 NUMBERS** — Esc, numbers, Delete and F1–F12.
 - **3 CONFIG** — Bluetooth, output toggle, media, volume, brightness, reset, bootloader, soft off. Opened from layers 1 and 2.

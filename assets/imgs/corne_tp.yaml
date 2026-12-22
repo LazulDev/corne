@@ -37,7 +37,7 @@ layers:
   - {t: ., s: ':'}
   - {t: '-', s: _}
   - {t: ¡, s: ¿}
-  - {t: SPACE, h: LCTRL}
+  - LCTRL
   - LGUI
   - Symbols
   - Numbers

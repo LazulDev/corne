@@ -25,7 +25,7 @@ Configura la fuente de entrada como **Español ISO**, igual que en el Sofle. Con
 
 | Posición | Pulsar | Mantener |
 | --- | --- | --- |
-| Izquierdo exterior | Espacio | Control |
+| Izquierdo exterior | Control | Control |
 | Izquierdo central | Cmd | Cmd |
 | Izquierdo interior | — | Symbols |
 | Derecho interior | — | Numbers |
@@ -42,7 +42,8 @@ Configura la fuente de entrada como **Español ISO**, igual que en el Sofle. Con
 | `@` y `#` | Opción + 2 y Opción + 3 | Symbols + N y Symbols + M |
 | F1 a F12 | Symbols, fila de números | Numbers, fila central |
 | Enter | Pulgar exterior | Pulgar derecho exterior, al pulsar |
-| Control | Pulgar exterior izquierdo | Pulgar izquierdo exterior, al mantener |
+| Control | Pulgar exterior izquierdo | Pulgar izquierdo exterior, en el sitio del Espacio izquierdo |
+| Espacio | Un pulgar en cada mitad | Solo el pulgar derecho central |
 | Opción | Un pulgar en cada mitad | Pulgar derecho exterior, al mantener |
 | Suprimir | Pulgar exterior derecho | Numbers + Borrar |
 | Volumen | Rueda | Config + Y, U e I |

@@ -31,7 +31,7 @@
     };
 
     behaviors {
-        // Thumb keys: tap for the second key, hold for the modifier
+        // Thumb key: tap for the second key, hold for the modifier
         tht: thumb_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -69,12 +69,12 @@
         write_layer {
             display-name = "WRITE";
             bindings = <
-// ╭──────────┬──────┬──────┬─────────────────┬─────────┬────────────╮   ╭────────────┬──────────┬────────────────┬────────┬──────────────────────────┬──────────────────────────╮
-    &kp TAB    &kp Q  &kp W  &kp E             &kp R     &kp T          &kp Y        &kp U      &kp I            &kp O    &kp P                      &kp BSPC
-    &kp CAPS   &kp A  &kp S  &kp D             &kp F     &kp G          &kp H        &kp J      &kp K            &kp L    &kp ES_N_TILDE             &kp ES_ACUTE
-    &kp LSHFT  &kp Z  &kp X  &kp C             &kp V     &kp B          &kp N        &kp M      &kp COMMA        &kp DOT  &spanish_minus_underscore  &spanish_open_punctuation
-// ╰──────────┴──────┴──────┴─────────────────┴─────────┴────────────╯   ╰────────────┴──────────┴────────────────┴────────┴──────────────────────────┴──────────────────────────╯
-                             &tht LCTRL SPACE  &kp LGUI  &mo SYMBOLS    &mo NUMBERS  &kp SPACE  &tht RALT ENTER
+// ╭──────────┬──────┬──────┬──────────┬─────────┬────────────╮   ╭────────────┬──────────┬────────────────┬────────┬──────────────────────────┬──────────────────────────╮
+    &kp TAB    &kp Q  &kp W  &kp E      &kp R     &kp T          &kp Y        &kp U      &kp I            &kp O    &kp P                      &kp BSPC
+    &kp CAPS   &kp A  &kp S  &kp D      &kp F     &kp G          &kp H        &kp J      &kp K            &kp L    &kp ES_N_TILDE             &kp ES_ACUTE
+    &kp LSHFT  &kp Z  &kp X  &kp C      &kp V     &kp B          &kp N        &kp M      &kp COMMA        &kp DOT  &spanish_minus_underscore  &spanish_open_punctuation
+// ╰──────────┴──────┴──────┴──────────┴─────────┴────────────╯   ╰────────────┴──────────┴────────────────┴────────┴──────────────────────────┴──────────────────────────╯
+                             &kp LCTRL  &kp LGUI  &mo SYMBOLS    &mo NUMBERS  &kp SPACE  &tht RALT ENTER
             >;
         };
 
