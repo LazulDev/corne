@@ -39,11 +39,11 @@ layers:
   - {t: ¡, s: ¿}
   - $$mdi:apple-keyboard-control$$
   - $$mdi:apple-keyboard-command$$
-  - Symbols
-  - Numbers
+  - SYM
+  - NUM
   - $$mdi:keyboard-space$$
   - {t: '$$mdi:keyboard-return$$', h: '$$mdi:apple-keyboard-option$$'}
-  Symbols:
+  SYM:
   - {type: none}
   - (
   - )
@@ -83,10 +83,10 @@ layers:
   - {t: $$layer-pass-through$$, type: trans}
   - {t: $$layer-pass-through$$, type: trans}
   - {type: held}
-  - Config
+  - CONF
   - {t: $$layer-pass-through$$, type: trans}
   - {t: $$layer-pass-through$$, type: trans}
-  Numbers:
+  NUM:
   - $$mdi:keyboard-esc$$
   - {t: '1', h: '|', s: '!'}
   - {t: '2', h: '@', s: '"'}
@@ -125,11 +125,11 @@ layers:
   - {type: none}
   - {t: $$layer-pass-through$$, type: trans}
   - {t: $$layer-pass-through$$, type: trans}
-  - Config
+  - CONF
   - {type: held}
   - {t: $$layer-pass-through$$, type: trans}
   - {t: $$layer-pass-through$$, type: trans}
-  Config:
+  CONF:
   - {t: '$$mdi:toggle-switch$$', h: '$$mdi:bluetooth$$', s: '$$mdi:usb$$'}
   - {h: '1', s: '$$mdi:bluetooth-connect$$'}
   - {h: '2', s: '$$mdi:bluetooth-connect$$'}
