@@ -47,6 +47,8 @@
 
 #define DOT_SIZE 5
 #define DOT_STEP 7
+/* Fixed, so that the dots stay put when the icon changes. The widest icon takes 14 columns. */
+#define DOTS_X 20
 
 /* Columns of the battery block. The numbers end at the same column in both rows. */
 #define SIDE_X 63
@@ -100,18 +102,18 @@ struct icon {
     static const char *const name##_rows[] = {__VA_ARGS__};                                        \
     static const struct icon name = {ARRAY_SIZE(name##_rows), name##_rows}
 
-ICON(icon_usb,             //
-     "..........###.....", //
-     ".........#.###....", //
-     "........#..###....", //
-     ".##....#.......#..", //
-     "####..#........##.", //
-     "##################", //
-     "####....#......##.", //
-     ".##......#.....#..", //
-     "..........#.###...", //
-     "...........####...", //
-     "............###...");
+ICON(icon_usb,         //
+     ".......##.....", //
+     ".....####.....", //
+     "....#..##.....", //
+     ".#.#.......#..", //
+     "###........##.", //
+     "##############", //
+     "###..#.....##.", //
+     ".#....#....#..", //
+     ".......####...", //
+     ".........##...", //
+     ".........##...");
 
 ICON(icon_bt,   //
      "...#...", //
@@ -182,8 +184,7 @@ ICON(icon_bolt, //
      ".#...",   //
      "#....");
 
-/* Returns the width of the icon. */
-static int draw_icon(const struct icon *icon, int x, int center_y) {
+static void draw_icon(const struct icon *icon, int x, int center_y) {
     int top = center_y - icon->height / 2;
 
     for (int j = 0; j < icon->height; j++) {
@@ -193,8 +194,6 @@ static int draw_icon(const struct icon *icon, int x, int center_y) {
             }
         }
     }
-
-    return strlen(icon->rows[0]);
 }
 
 /* Same letters as the Sofle. Five columns per glyph, low bit at the top. */
@@ -238,9 +237,10 @@ static void draw_output(const struct status_state *state) {
         [OUTPUT_BT_OPEN] = &icon_bt_open,
     };
 
-    int x = draw_icon(icons[state->output], MARGIN, TOP_ROW) + 6;
+    draw_icon(icons[state->output], MARGIN, TOP_ROW);
 
-    for (int i = 0; i < ZMK_BLE_PROFILE_COUNT; i++, x += DOT_STEP) {
+    for (int i = 0; i < ZMK_BLE_PROFILE_COUNT; i++) {
+        int x = DOTS_X + i * DOT_STEP;
         int y = TOP_ROW - DOT_SIZE / 2;
 
         if (i == state->profile) {
