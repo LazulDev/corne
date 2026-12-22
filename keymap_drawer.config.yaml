@@ -1,0 +1,40 @@
+parse_config:
+  raw_binding_map:
+    "&backtick": "`"
+    "&spanish_question_quote": {tap: "'", shifted: "?"}
+    "&spanish_minus_underscore": {tap: "-", shifted: "_"}
+    "&spanish_open_punctuation": {tap: "¡", shifted: "¿"}
+    "&sys_reset": RESET
+    "&bootloader": BOOT
+    "&soft_off": "OFF"
+  # Characters that each key types with Spanish ISO on macOS
+  zmk_keycode_map:
+    ES_N_TILDE: "Ñ"
+    ES_ACUTE: {tap: "´", shifted: "¨"}
+    ES_LPAR: "("
+    ES_RPAR: ")"
+    ES_LBKT: "["
+    ES_RBKT: "]"
+    ES_LBRC: "{"
+    ES_RBRC: "}"
+    ES_STAR: "*"
+    ES_PLUS: "+"
+    ES_PIPE: "|"
+    ES_AT: "@"
+    ES_HASH: "#"
+    GRAVE: "<"
+    LS(GRAVE): ">"
+    NON_US_BACKSLASH: {tap: "º", shifted: "ª"}
+    RA(NON_US_BACKSLASH): "\\"
+    COMMA: {tap: ",", shifted: ";"}
+    DOT: {tap: ".", shifted: ":"}
+    N1: {tap: "1", shifted: "!"}
+    N2: {tap: "2", shifted: "\""}
+    N3: {tap: "3", shifted: "·"}
+    N4: {tap: "4", shifted: "$"}
+    N5: {tap: "5", shifted: "%"}
+    N6: {tap: "6", shifted: "&"}
+    N7: {tap: "7", shifted: "/"}
+    N8: {tap: "8", shifted: "("}
+    N9: {tap: "9", shifted: ")"}
+    N0: {tap: "0", shifted: "="}
