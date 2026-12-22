@@ -4,7 +4,7 @@
 
 ZMK firmware configuration for a **Corne TP** — a 42-key (3×6 + 3 thumb) split keyboard built on **nice!nano v2** (nRF52840) controllers over Bluetooth. The left half has an SSD1306 OLED display; the right half has an Azoteq IQS5xx (TPS43) I2C trackpad. ZMK Studio support is enabled.
 
-This is **not** a typical software project. There is no application code, package manager, linter, or test suite. The repository is a ZMK user config consumed by the ZMK build system (West/Zephyr) via GitHub Actions.
+This is **not** a typical software project. Apart from the OLED status screen (`status_screen.c`), there is no application code, package manager, linter, or test suite. The repository is a ZMK user config consumed by the ZMK build system (West/Zephyr) via GitHub Actions.
 
 ## Repository Structure
 
@@ -25,6 +25,8 @@ config/
     corne_tp_right.overlay        # Right half DT overlay (columns, battery, trackpad device)
     corne_tp_left.conf            # Shield-level left Kconfig (OLED, BLE, sleep, Studio)
     corne_tp_right.conf           # Shield-level right Kconfig (I2C, pointing, trackpad driver)
+    status_screen.c                # Left OLED screen: output, layer, battery % of both halves
+    CMakeLists.txt                 # Builds status_screen.c for the left half
     Kconfig.defconfig              # Default Kconfig (split, BLE, display, LVGL)
     Kconfig.shield                 # Shield selection guards
 .github/workflows/
