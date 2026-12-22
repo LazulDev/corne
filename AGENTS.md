@@ -25,7 +25,7 @@ config/
     corne_tp_right.overlay        # Right half DT overlay (columns, battery, trackpad device)
     corne_tp_left.conf            # Shield-level left Kconfig (OLED, BLE, sleep, Studio)
     corne_tp_right.conf           # Shield-level right Kconfig (I2C, pointing, trackpad driver)
-    status_screen.c                # Left OLED screen: output, layer, battery % of both halves
+    status_screen.c                # Left OLED screen, drawn pixel by pixel: output, profile, layer, battery
     CMakeLists.txt                 # Builds status_screen.c for the left half
     Kconfig.defconfig              # Default Kconfig (split, BLE, display, LVGL)
     Kconfig.shield                 # Shield selection guards

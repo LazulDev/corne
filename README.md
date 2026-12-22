@@ -10,7 +10,12 @@ Custom ZMK firmware for a Corne 42-key split keyboard with trackpad.
 - **Left half**: OLED display (SSD1306, 128x32, I2C)
 - **Right half**: Trackpad Azoteq ProxSense TPS43 (IQS5xx, I2C)
 
-The OLED shows the active output, the layer and the battery percentage of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected.
+The OLED shows, from left to right:
+
+- **Output icon**: USB or Bluetooth. A small x next to the Bluetooth icon means the paired device is not connected, waves around it mean that the profile has nothing paired yet, and a lone x means there is no output.
+- **Dots**: the five Bluetooth profiles. The big dot is the active one.
+- **Layer**: name of the active layer, below the icon.
+- **Battery** of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected. The bolt appears while the left half has USB power.
 
 ## Keymap Layout
 
