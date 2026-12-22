@@ -57,7 +57,7 @@
 #define BAR_OFFSET 9
 
 /* White block behind the output icon, at the top left corner. */
-#define OUTPUT_W 19
+#define OUTPUT_W 25
 #define OUTPUT_H 15
 
 #define DOT_SIZE 5
@@ -144,7 +144,7 @@ ICON(icon_bt,   //
      "...##..", //
      "...#...");
 
-/* Bonded, but the device is not connected. As wide as the block, with the symbol in the center. */
+/* Bonded, but the device is not connected. Padded to keep the symbol in the center. */
 ICON(icon_bt_offline,       //
      ".........#.........", //
      ".........##........", //
