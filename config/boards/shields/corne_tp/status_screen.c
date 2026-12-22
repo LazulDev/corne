@@ -90,12 +90,11 @@ static void set_pixel(int x, int y, bool on) {
         return;
     }
 
-    // The start of the panel is at the top of the view, and its first row at the right.
-    int row = PANEL_H - 1 - x;
+    // The start of the panel is at the bottom of the view, and its first row at the left.
+    int column = PANEL_W - 1 - y;
+    uint8_t *byte = &canvas[PALETTE_BYTES + x * ROW_BYTES + column / 8];
 
-    uint8_t *byte = &canvas[PALETTE_BYTES + row * ROW_BYTES + y / 8];
-
-    WRITE_BIT(*byte, 7 - y % 8, on);
+    WRITE_BIT(*byte, 7 - column % 8, on);
 }
 
 static void pixel(int x, int y) { set_pixel(x, y, true); }
