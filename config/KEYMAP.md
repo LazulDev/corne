@@ -48,6 +48,5 @@ Configura la fuente de entrada como **Español ISO**, igual que en el Sofle. Con
 | Suprimir | Pulgar exterior derecho | Numbers + Borrar |
 | Volumen | Rueda | Config + Y, U e I |
 | Config | Pulgar derecho interior | Los dos pulgares interiores |
-| Perfiles Bluetooth | 5 | 2, el máximo de la configuración actual |
 
 Los símbolos de Shift + número, como `!`, `"`, `$`, `%`, `&`, `/`, `(`, `)` y `=`, se escriben con Numbers + Shift + número.

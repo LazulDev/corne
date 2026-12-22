@@ -105,12 +105,12 @@
         config_layer {
             display-name = "Config";
             bindings = <
-// ╭─────────────┬─────────────┬─────────────┬───────────┬───────────────┬──────╮   ╭───────────┬─────────────┬─────────────┬───────────┬──────┬────────────╮
-    &out OUT_TOG  &bt BT_SEL 0  &bt BT_SEL 1  &none       &none           &none    &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &none       &none  &soft_off
-    &sys_reset    &none         &none         &bt BT_CLR  &bt BT_CLR_ALL  &none    &none       &kp C_PREV    &kp C_PP      &kp C_NEXT  &none  &sys_reset
-    &bootloader   &none         &none         &none       &none           &none    &none       &kp C_BRI_DN  &kp C_BRI_UP  &none       &none  &bootloader
-// ╰─────────────┴─────────────┴─────────────┴───────────┴───────────────┴──────╯   ╰───────────┴─────────────┴─────────────┴───────────┴──────┴────────────╯
-                                              &none       &none           &none    &none       &none         &none
+// ╭─────────────┬─────────────┬─────────────┬─────────────┬───────────────┬─────────────╮   ╭───────────┬─────────────┬─────────────┬───────────┬──────┬────────────╮
+    &out OUT_TOG  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4    &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &none       &none  &soft_off
+    &sys_reset    &none         &none         &bt BT_CLR    &bt BT_CLR_ALL  &none           &none       &kp C_PREV    &kp C_PP      &kp C_NEXT  &none  &sys_reset
+    &bootloader   &none         &none         &none         &none           &none           &none       &kp C_BRI_DN  &kp C_BRI_UP  &none       &none  &bootloader
+// ╰─────────────┴─────────────┴─────────────┴─────────────┴───────────────┴─────────────╯   ╰───────────┴─────────────┴─────────────┴───────────┴──────┴────────────╯
+                                              &none         &none           &none           &none       &none         &none
             >;
         };
     };
