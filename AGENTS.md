@@ -37,7 +37,7 @@ config/
 There is **no local build by default**. Firmware is built automatically by GitHub Actions on push to `main` or on PRs.
 
 - The CI workflow (`.github/workflows/build.yml`) uses the reusable workflow `zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3`.
-- `build.yaml` defines the build matrix: `corne_tp_left`, `corne_tp_right`, and `settings_reset`, all targeting `nice_nano/nrf52840`.
+- `build.yaml` defines the build matrix: `corne_tp_left`, `corne_tp_right`, and `settings_reset`, all targeting `nice_nano//zmk`.
 - The left build includes the `studio-rpc-usb-uart` snippet for ZMK Studio.
 - Built `.uf2` artifacts are uploaded as the `firmware` archive in GitHub Actions.
 
@@ -48,7 +48,7 @@ To build locally you need the full ZMK/Zephyr toolchain:
 1. Install `west` (`pip install west`)
 2. `west init -l config/` from the repo root
 3. `west update`
-4. Build a half, e.g.: `west build -s zmk/app -b nice_nano/nrf52840 -- -DSHIELD=corne_tp_left -DZMK_CONFIG="$(pwd)/config"`
+4. Build a half, e.g.: `west build -s zmk/app -b nice_nano//zmk -- -DSHIELD=corne_tp_left -DZMK_CONFIG="$(pwd)/config"`
 
 The `.gitignore` excludes local build artifacts: `build/`, `.west/`, `modules/`, `zmk/`, `firmware/`.
 
