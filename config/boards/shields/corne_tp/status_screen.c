@@ -465,17 +465,25 @@ ICON(icon_calculator,     //
      "#...............#", //
      "#################");
 
-ICON(icon_nightcap,        //
-     "......#####.......", //
-     "....##.....##.....", //
-     "...#.........#....", //
-     "..#...##......#...", //
-     "..#..#..#.....#...", //
-     ".###.....#.....#..", //
-     "#####....#.....#..", //
-     "#####..###########", //
-     ".###...#.........#", //
-     ".......###########");
+ICON(icon_nightcap,                  //
+     ".......########.............", //
+     "....###........####.........", //
+     "...#...............##.......", //
+     "..#......##..........#......", //
+     ".#..##...##.......##..#.....", //
+     ".#..##............##...#....", //
+     "#...................#...#...", //
+     "######################..#...", //
+     "#....................#...#..", //
+     "#....................#...#..", //
+     "######################...#..", //
+     ".....................#...#..", //
+     ".....................#..#...", //
+     "......................###...", //
+     ".....................#####..", //
+     ".....................#####..", //
+     ".....................#####..", //
+     "......................###...");
 
 ICON(icon_eye_down, //
      "##",          //
@@ -697,15 +705,15 @@ static void draw_pet(void) {
         eyes = &icon_eye_closed;
         mouth = &icon_mouth_breath;
         draw_icon(&icon_moon, 2, 63);
-        draw_icon(&icon_star, 11, 70);
+        draw_icon(&icon_star, 10, 69);
         if (frame >= 1) {
-            draw_icon(&icon_z_small, 24, 79);
+            draw_icon(&icon_z_small, 19, 72);
         }
         if (frame >= 2) {
-            draw_icon(&icon_z_medium, 21, 71);
+            draw_icon(&icon_z_medium, 22, 66);
         }
         if (frame >= 3) {
-            draw_icon(&icon_z_large, 26, 62);
+            draw_icon(&icon_z_large, 27, 60);
         }
         break;
     case PET_TYPING:
@@ -757,9 +765,10 @@ static void draw_pet(void) {
 
     draw_centered(body, x, top + body->height / 2);
     if (pet.mood == PET_ASLEEP) {
-        // The nightcap covers the top of the head, with the pompom hanging at the left.
-        clear(x - 5, top, 11, 1);
-        draw_icon(&icon_nightcap, x - 12, top - 3);
+        // The nightcap wraps the top of the head, and its tip hangs down the right side.
+        clear(x - 12, top - 7, 28, 11);
+        clear(x + 9, top + 4, 7, 7);
+        draw_icon(&icon_nightcap, x - 12, top + 2);
     }
     if (pet.mood == PET_CALCULATING) {
         draw_sums(x, top);
