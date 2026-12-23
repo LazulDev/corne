@@ -25,7 +25,7 @@ config/
     corne_tp_right.overlay        # Right half DT overlay (columns, battery, trackpad device)
     corne_tp_left.conf            # Shield-level left Kconfig (OLED, BLE, sleep, Studio)
     corne_tp_right.conf           # Shield-level right Kconfig (I2C, pointing, trackpad driver)
-    status_screen.c                # Left OLED screen, drawn pixel by pixel: output, profile, layer, battery
+    status_screen.c                # Left OLED screen, drawn pixel by pixel: output, profile, layer, battery, pet
     CMakeLists.txt                 # Builds status_screen.c for the left half
     Kconfig.defconfig              # Default Kconfig (split, BLE, display, LVGL)
     Kconfig.shield                 # Shield selection guards
@@ -81,7 +81,7 @@ When editing the keymap, preserve the ASCII-art column alignment comments. Each 
 - **Left half is the central** (BLE host). It has the OLED and acts as the split central (`ZMK_SPLIT_ROLE_CENTRAL`).
 - **Right half is the peripheral**. It physically hosts the Azoteq TPS43 trackpad connected over I2C (`reg = <0x74>`). Trackpad input is forwarded to the left half via ZMK's `input-split` mechanism.
 - The trackpad has `switch-xy`, `natural-scroll-x`, and `natural-scroll-y` enabled. Input is further transformed with `XY_SWAP | X_INVERT` in the listener on the central side.
-- The OLED is an SSD1306 128×32 on I2C address `0x3c`. It is mounted on its side (the start of the panel is at the bottom), so `status_screen.c` draws a 32×128 view and rotates it.
+- The OLED is an SSD1306 128×32 on I2C address `0x3c`. It is mounted on its side (the start of the panel is at the bottom), so `status_screen.c` draws a 32×128 view and rotates it. The pet uses the calculator on layer 2 (`PET_CALC_LAYER`), so change it there too if the numbers layer moves.
 - GPIO pins follow the `pro_micro` pin mapping for the nice!nano.
 
 ## Configuration Layering
