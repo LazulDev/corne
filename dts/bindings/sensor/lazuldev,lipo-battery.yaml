@@ -1,0 +1,11 @@
+description: |
+  Battery level of a single LiPo cell. It takes the voltage from another battery
+  sensor and turns it into a percentage with the discharge curve of a LiPo.
+
+compatible: "lazuldev,lipo-battery"
+
+properties:
+  voltage-sensor:
+    type: phandle
+    required: true
+    description: Battery sensor that measures the voltage of the cell.

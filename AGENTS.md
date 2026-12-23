@@ -30,8 +30,9 @@ config/
     Kconfig.defconfig              # Default Kconfig (split, BLE, display, LVGL)
     Kconfig.shield                 # Shield selection guards
 drivers/input/                    # Azoteq IQS5xx trackpad driver, with pinch zoom added
-dts/bindings/                     # Devicetree bindings for the trackpad driver
-CMakeLists.txt, Kconfig           # Expose the driver as a Zephyr module (see zephyr/module.yml)
+drivers/sensor/                   # Battery percentage from the LiPo discharge curve (lipo_curve.h)
+dts/bindings/                     # Devicetree bindings for the drivers
+CMakeLists.txt, Kconfig           # Expose the drivers as a Zephyr module (see zephyr/module.yml)
 .github/workflows/
   build.yml                       # CI: builds firmware via zmkfirmware/zmk build-user-config
   keymap-img.yml                  # CI: generates keymap SVGs (assets/imgs/) via keymap-drawer

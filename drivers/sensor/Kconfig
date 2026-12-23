@@ -1,0 +1,8 @@
+config LIPO_BATTERY
+    bool "LiPo battery level"
+    default y
+    depends on SENSOR
+    depends on DT_HAS_LAZULDEV_LIPO_BATTERY_ENABLED
+    help
+      Battery level that follows the discharge curve of a LiPo cell, instead of
+      the straight line that ZMK uses.
