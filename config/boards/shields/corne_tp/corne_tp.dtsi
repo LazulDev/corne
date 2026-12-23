@@ -18,7 +18,14 @@
     chosen {
         zephyr,display = &oled;
         zmk,kscan = &kscan0;
+        zmk,battery = &lipo_battery;
 	zmk,physical-layout = &layout_0;
+    };
+
+    // Percentage from the voltage of vbatt, with the discharge curve in drivers/sensor/lipo_curve.h.
+    lipo_battery: lipo_battery {
+        compatible = "lazuldev,lipo-battery";
+        voltage-sensor = <&vbatt>;
     };
 
     default_transform: keymap_transform_0 {

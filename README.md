@@ -13,7 +13,7 @@ Custom ZMK firmware for a Corne 42-key split keyboard with trackpad.
 The OLED is read upright, as 32x128. It shows, from top to bottom:
 
 - **Output icon**: USB or Bluetooth. A small x next to the Bluetooth icon means the paired device is not connected, waves around it mean that the profile has nothing paired yet, and a lone x means there is no output.
-- **Battery** of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected. The bolt appears while the left half has USB power.
+- **Battery** of both halves (`<` left, `>` right). `--` means there is no reading, for example when the right half is disconnected. The bolt appears while the left half has USB power. The percentage follows the discharge curve of a LiPo cell (`drivers/sensor/lipo_curve.h`), not the straight line that ZMK uses.
 - **Pet**: a mochi that reacts to the keyboard. It smiles while you type and dances if you keep going, takes out a calculator on the numbers layer (the number is made up, it never shows what you type), puts on a nightcap and falls asleep after 30 seconds without keys or trackpad, and looks tired when either half has 20% battery or less. The times and limits are the `PET_*` values in `status_screen.c`.
 - **Dots**: the five Bluetooth profiles. The ring is the active one.
 - **Layer**: name of the active layer. Only the first 5 letters fit.
